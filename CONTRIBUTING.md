@@ -57,8 +57,8 @@ This is the route for a machine that is **not** on the Horde and has its own
 address.
 
 ```bash
-git clone https://github.com/TristanUlrich/sixfingers-sources
-cd sixfingers-sources
+git clone https://github.com/TristanUlrich/sixfingers
+cd sixfingers
 cp sources/example-pics.json sources/my-machine.json
 # edit it, then:
 python3 tools/check-source.py sources/my-machine.json
