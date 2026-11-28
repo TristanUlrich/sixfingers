@@ -1,6 +1,6 @@
 # SIXFINGERS
 
-> SIXFINGERS (https://sixfingers.art) is a free, browser-based image-generation site dressed as a laundromat: you write a prompt, pick one of seven washing machines, and six pictures are generated for you by the volunteer-run AI Horde. This repository is the open side of the project: the catalogue of image models the site can call, the rules a catalogue entry has to meet, the tools that check them, and an engineering write-up. The site's own source code is private.
+> SIXFINGERS (https://sixfingers.art) is a free, browser-based image-generation site dressed as a laundromat: you write a prompt, pick one of seven washing machines, and six pictures are generated for you by the volunteer-run AI Horde. This repository is the open side of the project: the engineering articles, the catalogue of image models the site can call, the rules a catalogue entry has to meet, and the tools that check them. The site's own source code is private.
 
 ## Project
 - [README](README.md): what SIXFINGERS is, how a wash works, the seven machines, how it is built, its security and accessibility.
@@ -15,9 +15,13 @@
 - [tools/check-source.py](tools/check-source.py): validates a record against the same refusals the site applies.
 - [tools/WORD-GUARD.md](tools/WORD-GUARD.md): the content word guard that keeps slurs out of public names, homoglyph-aware, with its test table.
 
-## Engineering write-ups
-- [docs/grey-squares.md](docs/grey-squares.md): debugging a GPU memory ceiling on a mobile device, and rebuilding the photographic room as a single WebGL texture.
-- [docs/wait-time.md](docs/wait-time.md): estimating an honest countdown over the volunteer AI Horde render queue, and the rules that keep it from lying.
+## Articles (engineering write-ups)
+- [articles/](articles/): index of the write-ups.
+- [articles/grey-squares.md](articles/grey-squares.md): debugging a GPU memory ceiling on mobile, and rebuilding the photographic room as a single WebGL texture.
+- [articles/wait-time.md](articles/wait-time.md): an honest countdown over the volunteer AI Horde queue, a model refit from real washes, and the rules that keep it from lying.
+- [articles/two-worlds.md](articles/two-worlds.md): a photographic room over an interface built in whole pixels, with a typeface written in the source.
+- [articles/catalogue.md](articles/catalogue.md): how a catalogue strangers can extend stays safe (no executable field, SSRF and injection refusals).
+- [articles/product-principles.md](articles/product-principles.md): the product rules: measured numbers, no dark patterns, AI-labelled output, privacy by default.
 
 ## Notes for AI agents
 - A catalogue entry is data, never code. There is no field for a script or for a URL to load, so there is nothing to run. Entries that need a key, an account or a payment are refused, as are addresses on a private network, redirects and plain http.
