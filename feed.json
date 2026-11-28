@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T10:27:09Z",
+ "generated": "2026-11-28T18:57:16Z",
  "items": [
   {
    "source": {
@@ -28,12 +28,12 @@
      "note": "Six pictures, one job, from the button to the folder landing, with four volunteers. In a four-way race from the same address it took 75.8s, Rev Animated 526.1s, and two models listed with volunteers were never picked up at all."
     }
    },
-   "by": "sixfingers-bot",
+   "by": "Tristan Ulrich",
    "up": 0,
    "down": 0,
    "comments": 0,
-   "discuss": "https://github.com/TristanUlrich/sixfingers-sources/discussions/3",
-   "at": "2026-11-28T01:59:23Z"
+   "discuss": "https://github.com/TristanUlrich/sixfingers/discussions/3",
+   "at": "2026-11-28T19:03:05+01:00"
   },
   {
    "source": {
@@ -63,12 +63,12 @@
      "note": "Six pictures, one job, measured against three other candidates given the same work at the same moment. Dreamshaper was given up on after 600 seconds without a single picture."
     }
    },
-   "by": "sixfingers-bot",
+   "by": "Tristan Ulrich",
    "up": 0,
    "down": 0,
    "comments": 0,
-   "discuss": "https://github.com/TristanUlrich/sixfingers-sources/discussions/2",
-   "at": "2026-11-28T01:59:23Z"
+   "discuss": "https://github.com/TristanUlrich/sixfingers/discussions/2",
+   "at": "2026-11-28T19:03:05+01:00"
   }
  ],
  "posts": [
@@ -77,7 +77,7 @@
    "id": "D_kwDOT8ZbLc4AoyWU",
    "n": 3,
    "title": "source: deliberate",
-   "url": "https://github.com/TristanUlrich/sixfingers-sources/discussions/3",
+   "url": "https://github.com/TristanUlrich/sixfingers/discussions/3",
    "text": "This thread is the machine's page. The site counts the thumbs on it and prints the number beside Deliberate inside the Community window, so a vote here is a vote there. What it is The third machine on the shelf, and the first one that draws instead of photographing. It is built on the same Stable Diffusion 1.5 as the first machine here, then merged and sanded until it stopped looking like a photograph. Everything comes back as a painting: soft edges, warm light, a picture-book calm. It is just as wrong about hands as its parent, and the mistakes are easier to see, because the rest of the picture is so tidy. Good at: faces, weather, and anything you would rather see drawn. How it was chosen, ",
    "at": "2026-08-26T14:52:38Z",
    "category": "Show and tell",
@@ -91,7 +91,7 @@
    "id": "D_kwDOT8ZbLc4AoxVA",
    "n": 2,
    "title": "source: icbinp",
-   "url": "https://github.com/TristanUlrich/sixfingers-sources/discussions/2",
+   "url": "https://github.com/TristanUlrich/sixfingers/discussions/2",
    "text": "This thread is the machine's page. The site counts the thumbs on it and prints the number beside ICBINP inside the Community window, so a vote here is a vote there. What it is ICBINP, for I Can't Believe It's Not Photography, is ten photorealistic models merged into one. It comes back looking like a real camera: grain, shallow focus, ordinary light falling on ordinary things. It holds up right until you look at the hands, which is the point of this site. Good at: ordinary moments, badly witnessed. What was measured, and when 25 August 2026. Six pictures in 46.6 seconds, first picture at 37.7 seconds, 384 px, 14 steps, 4 kudos. Measured against three other candidates given the same work at th",
    "at": "2026-08-26T00:16:11Z",
    "category": "Show and tell",
@@ -105,7 +105,7 @@
    "id": "D_kwDOT8ZbLc4AoxU0",
    "n": 1,
    "title": "The wall is open",
-   "url": "https://github.com/TristanUlrich/sixfingers-sources/discussions/1",
+   "url": "https://github.com/TristanUlrich/sixfingers/discussions/1",
    "text": "Everything written in this Discussions tab shows up inside SIXFINGERS itself, about a minute later, drawn in the shape of a website from 2007. Open the site, click Community on the desktop, and the first tab is this page: posts, who wrote them, how many people liked them, and the last few replies. Reading it needs nothing at all. No account, no login, nothing installed. Writing needs a GitHub account, and that is deliberate. Writing in public needs an account somewhere, and this project would rather that somewhere was not a database it owns. Your words stay here, on your own account, where you can edit them and delete them and I cannot. What belongs here Post a pack you made and the phrase t",
    "at": "2026-08-26T00:14:27Z",
    "category": "Announcements",
