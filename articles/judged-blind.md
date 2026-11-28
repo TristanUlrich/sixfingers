@@ -14,7 +14,7 @@ That helped, but "helped" was my impression, and the whole site is built on not 
 
 ## Research first, with sources
 
-Before changing anything else, I commissioned a research pass with one rule: every claim comes with its source and a certainty level, verified in the Horde's code or official documentation, probable with a stated reason, or not found. It answered the questions that mattered for a free, anonymous site:
+Before changing anything else, I started with research, under one rule: every claim comes with its source and a certainty level, verified in the Horde's code or official documentation, probable with a stated reason, or not found. It answered the questions that mattered for a free, anonymous site:
 
 - **Can an anonymous visitor ask for 512 pixels and 25 steps?** Yes. The Horde's code does not block those values for anonymous requests below its cost thresholds.
 - **Do "turbo" add-ons that work in 4 to 8 steps help?** They exist and are allowed, but a failed download is skipped silently and the picture comes out without them, in 8 steps, looking broken. Tested later: two to five minutes per wash, and four pictures out of ten empty. Rejected.
