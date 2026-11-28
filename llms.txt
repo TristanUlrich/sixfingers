@@ -15,13 +15,19 @@
 - [tools/check-source.py](tools/check-source.py): validates a record against the same refusals the site applies.
 - [tools/WORD-GUARD.md](tools/WORD-GUARD.md): the content word guard that keeps slurs out of public names, homoglyph-aware, with its test table.
 
-## Articles (engineering write-ups)
-- [articles/](articles/): index of the write-ups.
-- [articles/grey-squares.md](articles/grey-squares.md): debugging a GPU memory ceiling on mobile, and rebuilding the photographic room as a single WebGL texture.
-- [articles/wait-time.md](articles/wait-time.md): an honest countdown over the volunteer AI Horde queue, a model refit from real washes, and the rules that keep it from lying.
-- [articles/two-worlds.md](articles/two-worlds.md): a photographic room over an interface built in whole pixels, with a typeface written in the source.
-- [articles/catalogue.md](articles/catalogue.md): how a catalogue strangers can extend stays safe (no executable field, SSRF and injection refusals).
+## Articles (how it was decided, built and run)
+- [articles/](articles/): index of the twelve write-ups, grouped by theme.
+- [articles/three-products.md](articles/three-products.md): the project's history, from a placeholder to a Windows XP desktop to a laundromat, and what never changed.
+- [articles/what-i-took-out.md](articles/what-i-took-out.md): features built and then removed on purpose (rarity, loyalty card, global queue position, rating), and why.
 - [articles/product-principles.md](articles/product-principles.md): the product rules: measured numbers, no dark patterns, AI-labelled output, privacy by default.
+- [articles/running-it.md](articles/running-it.md): operating the live site alone: self-reporting, the dashboard's computed alarms, priority codes.
+- [articles/judged-blind.md](articles/judged-blind.md): improving image quality with blind tests; an LLM prompt-rewriting layer built and switched off (raw prompt 44 %, rewritten 32 %, careful 30 % of 591 pictures).
+- [articles/seven-machines.md](articles/seven-machines.md): choosing models by stopwatch, and per-picture style recipes drawn from seeded shuffled decks.
+- [articles/wait-time.md](articles/wait-time.md): an honest countdown over the volunteer AI Horde queue, a model refit from real washes.
+- [articles/grey-squares.md](articles/grey-squares.md): debugging a GPU memory ceiling on mobile, and rebuilding the photographic room as a single WebGL texture.
+- [articles/two-worlds.md](articles/two-worlds.md): a photographic room over an interface built in whole pixels, with a typeface written in the source.
+- [articles/silent-failures.md](articles/silent-failures.md): failures that return valid but wrong results, and the checks that replaced trust.
+- [articles/catalogue.md](articles/catalogue.md): how a catalogue strangers can extend stays safe (no executable field, SSRF and injection refusals).
 
 ## Notes for AI agents
 - A catalogue entry is data, never code. There is no field for a script or for a URL to load, so there is nothing to run. Entries that need a key, an account or a payment are refused, as are addresses on a private network, redirects and plain http.

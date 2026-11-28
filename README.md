@@ -18,18 +18,41 @@ I'm [Tristan Ulrich](https://github.com/TristanUlrich), a business student in Pa
 
 ## The articles
 
-The hard parts are written up one by one, with the measurements and the real code. This is the best way to see how the project was thought through. They all live in [`articles/`](articles/).
+Twelve write-ups, each about one real problem, with the measurements and the real code. They are the best way to see how the project was thought through, and they all live in [`articles/`](articles/). If you only have time for two, read **[What I took out](articles/what-i-took-out.md)** for the product judgment and **[Better pictures, judged blind](articles/judged-blind.md)** for the applied AI.
+
+**Product and decisions**
+
+| Article | The problem it answers |
+|---|---|
+| **[Three products in two months](articles/three-products.md)** | From a placeholder to a Windows XP desktop to a laundromat built in a day: what changed, what never did, and when to commit. |
+| **[What I took out](articles/what-i-took-out.md)** | The rarity ranks, the loyalty card, the "500 people ahead of you" and the rest: features built, then removed on purpose, and the four questions behind each cut. |
+| **[Measured, honest, responsible](articles/product-principles.md)** | The rules the product is run by: no invented number, no dark pattern, every picture labelled as AI, private by default. |
+| **[Running it alone](articles/running-it.md)** | Operating a live product without a team: what the site reports about itself, the alarms on the dashboard, and the decisions they changed. |
+
+**Applied AI**
+
+| Article | The problem it answers |
+|---|---|
+| **[Better pictures, judged blind](articles/judged-blind.md)** | An extra AI layer that rewrote prompts was built, tested blind on 591 pictures, and switched off. What actually improved the pictures was two numbers. |
+| **[Seven machines out of one family of models](articles/seven-machines.md)** | The models a free site can get are nearly all cousins. Choosing them with a stopwatch, and making them distinct with a shuffled deck of style cards. |
+| **[The honest countdown](articles/wait-time.md)** | How do you announce a wait on a queue of volunteers nobody controls, without ever lying? A model refit from real washes, and a countdown that is not allowed to go up. |
+
+**Engineering**
 
 | Article | The problem it answers |
 |---|---|
 | **[The grey squares](articles/grey-squares.md)** | On real phones the room turned into grey squares. Two weeks of correct optimisations that changed nothing, a GPU memory ceiling nobody could profile, and the rebuild as a single WebGL texture that ended it. |
-| **[The honest countdown](articles/wait-time.md)** | How do you announce a wait on a queue of volunteers nobody controls, without ever lying? A model refit from real washes, and a countdown that is not allowed to go up. |
 | **[Two worlds](articles/two-worlds.md)** | A real photograph, and an interface drawn entirely in whole pixels on top of it, down to a font written as rows of `#` and `.`. The one rule that keeps the whole thing from looking like a template. |
+| **[Failures that look like success](articles/silent-failures.md)** | The bugs that cost the most never turned anything red: a deploy that changed nothing, a robot that could no longer read, two checkers that disagreed. The checks that replaced trust. |
+
+**Safety**
+
+| Article | The problem it answers |
+|---|---|
 | **[A machine is data, never code](articles/catalogue.md)** | Letting strangers add machines the site will then call, without opening a security hole. |
 | **[The word guard](tools/WORD-GUARD.md)** | Keeping slurs out of anything the site prints, even disguised with look-alike letters, without ever refusing a real person's name. Held to a table of 297 cases. |
-| **[Measured, honest, responsible](articles/product-principles.md)** | The rules the product is run by: no invented number, no dark pattern, every picture labelled as AI, private by default. |
 
-**On this page** · [What it is](#what-it-is) · [Why it exists](#why-it-exists) · [How a wash goes](#how-a-wash-goes) · [One prompt, seven machines](#one-prompt-seven-machines) · [How it is built](#how-it-is-built) · [The wait](#how-the-wait-is-estimated) · [Reliability](#a-wash-does-not-get-lost) · [Phones](#phones-tablets-and-safari) · [Security](#security-and-privacy) · [This repository](#what-this-repository-is)
+**On this page** · [What it is](#what-it-is) · [Why it exists](#why-it-exists) · [How a wash goes](#how-a-wash-goes) · [One prompt, seven machines](#one-prompt-seven-machines) · [In numbers](#in-numbers) · [How it is built](#how-it-is-built) · [The wait](#how-the-wait-is-estimated) · [Reliability](#a-wash-does-not-get-lost) · [Phones](#phones-tablets-and-safari) · [Security](#security-and-privacy) · [Running it](#running-it) · [This repository](#what-this-repository-is)
 
 ## What it is
 
@@ -47,7 +70,7 @@ The name is from that era too. Image models are bad at hands: ask one for a pers
 
 A free model on volunteer computers can take a minute, sometimes several, and most sites hide that behind a spinner. I wanted the wait to be the part you enjoy, so I built a room made for waiting. A laundromat is exactly that: you put something in, you watch it go round, and you get your things back a little changed.
 
-The first version, from August to October 2026, was a fake Windows XP desktop, and six pictures arrived as a sealed pack you opened by knocking on it. The laundromat replaced it on 12 October 2026, and the idea finally had the room it wanted.
+The first version, from August to October 2026, was a fake Windows XP desktop, and six pictures arrived as a sealed pack you opened by knocking on it. The laundromat replaced it on 12 October 2026, and the idea finally had the room it wanted. → The whole story, version by version: [Three products in two months](articles/three-products.md)
 
 ## How a wash goes
 
@@ -72,6 +95,8 @@ The first version, from August to October 2026, was a fake Windows XP desktop, a
 Every wash is kept in your collection with its prompt, its machine and its date, in your browser. Signing in with Google or GitHub (accounts on Supabase, hosted in Paris) lets a collection follow you from one device to another; it is optional.
 
 <img src="media/collection.png" width="900" alt="The collection window in pixel style, holding two washes side by side: six variations of 'a cat wearing a tiny hat' and six of 'an astronaut riding a horse', with a search box and tabs to sort by newest, oldest or machine.">
+
+**Share it.** Any picture can be published to the wall, the public page of the laundromat, in two taps. A post can be opened, washed again with the same prompt, shared or reported, and every post has its own address (`sixfingers.art/p/...`), rendered on the server so that a link pasted in WhatsApp, Discord or iMessage shows the pictures and the prompt. Text on the wall goes through the same [word guard](tools/WORD-GUARD.md) as everything else the site prints.
 
 ## One prompt, seven machines
 
@@ -107,6 +132,8 @@ The same sentence, **"an astronaut riding a horse"**, washed once on each of the
 
 Each machine adds a "recipe" to your prompt: a few words of style, and a list of things the picture should avoid. A machine does not have one fixed recipe. It has a small library sorted along a few axes (technique, light, colour), and for every wash each axis is shuffled like a deck of cards, so the six pictures each get a different combination and two washes of the same prompt never come out alike.
 
+→ How the seven were chosen and how the recipes work, with the code: [Seven machines out of one family of models](articles/seven-machines.md)
+
 I chose the models with a stopwatch. On 12 October 2026 I sent the same prompt to eight models at the same time and kept the ones that came back in a reasonable time; two machines changed model that evening because almost nobody was running their old one. And when nobody is running a machine's model at all, it borrows the closest one and keeps its own recipe, so no machine is ever out of order.
 
 ## The room changes with the time
@@ -130,6 +157,22 @@ It also works on a phone and a tablet: the machine stands under the icons, its c
 <td><img src="media/tablet-machine.jpg" width="300" alt="The Cinematic machine on a tablet held upright, with its card underneath"></td>
 </tr>
 </table>
+
+## In numbers
+
+All measured, with the date when it matters.
+
+| | |
+|---|---|
+| From the first commit to the laundromat going live | 14 August to 12 October 2026, two months |
+| Commits on the site | 349 |
+| JavaScript | about 18,000 lines, no framework, no dependency, no build step |
+| The room | one photograph, 3 times of day, each cut into layers; about 104 image-generation credits in all |
+| First load of the laundromat | 1.3 MB, ready in 1.6 s from Paris (12 October) |
+| Ideas that type themselves on the empty prompt line | about 3,000 |
+| Recorded washes behind the wait model | refit from the last 40, validated on 62 |
+| Pictures judged blind to choose the settings and the prompt strategy | 84, then 591 |
+| Test cases the safety rules are held to | 297 for the word guard, 35 for the catalogue |
 
 ## How it is built
 
@@ -183,7 +226,7 @@ A wash can take several minutes, and on a phone the browser drops a page as soon
 - **Every number is measured.** Volunteer counts, queue sizes and wait times come from the Horde; wash times come from washes. When there is nothing reliable to show, the display stays blank.
 - **Nothing is for sale.** No ads, no trackers, no scores. Coins exist only to be fair to the volunteers: you start with six, one comes back every hour, a failed wash refunds its coin, and with your own Horde key washing is free.
 - **Every picture is labelled.** Downloads carry a small visible "AI · SIXFINGERS" mark and the IPTC metadata that marks them as AI-made (`trainedAlgorithmicMedia`), as the EU AI Act asks.
-- **Easy on the volunteers.** Small pictures (384 pixels), 10 to 14 steps, and six separate requests per wash so several volunteers can share the work.
+- **Pictures worth the wait, and fair to the volunteers.** Every machine paints at 512 pixels and 25 steps, a setting chosen in a blind test where the older, lighter one was picked 3 times out of 84. A wash is six separate requests, so several volunteers can share the work. → [Better pictures, judged blind](articles/judged-blind.md)
 
 → Why these are rules and not features: [Measured, honest, responsible](articles/product-principles.md)
 
@@ -207,6 +250,12 @@ Measured with Lighthouse on a simulated mid-range phone:
 - **The catalogue is data, never code**, so a stranger's machine cannot run anything. → [A machine is data, never code](articles/catalogue.md)
 - **Nothing offensive in the site's own words**, even with disguised letters. → [The word guard](tools/WORD-GUARD.md)
 - `/.well-known/security.txt` says where to report a vulnerability.
+
+## Running it
+
+There is no team behind the site. Every real wash reports what happened, anonymously, so the estimates keep learning; errors on visitors' devices and their messages arrive on a private dashboard; and a short list of computed alarms (washes failing, errors rising, a machine with no volunteer or only one, the announced wait not holding) says what needs attention, or stays empty when nothing does. → [Running it alone](articles/running-it.md)
+
+The expensive bugs were the quiet ones, and each left a check behind: every release is compared with production file by file, every write to GitHub is read back, and a leak check confirms that nothing redraws while the screen is at rest. → [Failures that look like success](articles/silent-failures.md)
 
 ## Accessibility
 
