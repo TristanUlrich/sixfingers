@@ -8,9 +8,11 @@ A laundromat for prompts. You write one, pick a washing machine, and six picture
 
 **[sixfingers.art](https://sixfingers.art)** · free, no sign-up
 
-<img src="media/room-day.jpg" width="900" alt="The front wall of an old laundromat: seven coloured washing machines, a yellow INSTRUCTIONS sign, a pink neon that reads sixfingers, a chequered floor. The prompt line waits on the floor.">
-
 </div>
+
+https://github.com/user-attachments/assets/5550d859-6a0f-4a8c-9da3-a5ceab9cba43
+
+<p align="center"><sub>One complete wash, filmed on the live site at night: walking up to High Gloss, "a cat wearing a tiny hat", the coin, the letters in the drum, your turn, the six pictures, the door. Everything is real time except the wait in line, about nine minutes that evening, which is sped up.</sub></p>
 
 **A free image generator in the browser, dressed as a laundromat, designed and built on my own.** You write a prompt, choose one of seven washing machines, drop a coin, and six pictures are painted for you by a network of volunteers who lend their graphics cards for free.
 
@@ -142,6 +144,7 @@ The light coming into the room follows your own clock: daylight, sunset, and nig
 
 <table>
 <tr>
+<td><img src="media/room-day.jpg" alt="The laundromat by day: seven coloured washing machines, a yellow INSTRUCTIONS sign, a pink neon that reads sixfingers, a chequered floor"></td>
 <td><img src="media/room-sunset.jpg" alt="The laundromat at sunset, warm orange light across the floor"></td>
 <td><img src="media/room-night.jpg" alt="The laundromat at night, blue and dim, the pink neon glowing"></td>
 </tr>
