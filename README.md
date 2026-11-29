@@ -26,7 +26,7 @@ Twelve write-ups, each about one real problem, with the measurements and the rea
 
 | Article | The problem it answers |
 |---|---|
-| **[Design history: from a Windows XP desktop to a laundromat](articles/design-history.md)** | Every interface the site has had, a dial, a Windows XP desktop, a laundromat, and the iterations inside each one down to the coins, the buttons and the motion. Framed by the psychology of waiting, with thirty archive captures. |
+| **[Design history: from a Windows XP desktop to a laundromat](articles/design-history.md)** | Every interface the site has had and every iteration inside it: the mark, the folders, 112 desktop icons, the opening ritual, the laundromat's panel, coins and motion. Re-rendered from the original code, framed by the psychology of waiting. |
 | **[Removed features and why](articles/what-i-took-out.md)** | The rarity ranks, the loyalty card, the "500 people ahead of you" and the rest: features built, then removed on purpose, and the four questions behind each cut. |
 | **[Product rules](articles/product-principles.md)** | The rules the product is run by: no invented number, no dark pattern, every picture labelled as AI, private by default. |
 | **[Operating a live product alone](articles/running-it.md)** | Operating a live product without a team: what the site reports about itself, the alarms on the dashboard, and the decisions they changed. |
