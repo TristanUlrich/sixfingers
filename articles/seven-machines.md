@@ -1,4 +1,4 @@
-# Seven machines out of one family of models: the stopwatch and the shuffled deck
+# Choosing image models by measured latency, and per-image style recipes
 
 [SIXFINGERS](https://sixfingers.art) promises seven washing machines that each do something different. Under the hood, that promise was harder to keep than it looks, because the models a free, anonymous site can actually get served are nearly all relatives of the same one. This is how the seven were chosen, with a stopwatch rather than a spec sheet, and how they were made to feel distinct anyway, by giving each one a deck of style cards that is shuffled for every wash.
 
@@ -101,4 +101,4 @@ There is an honest limit to all of this. Recipes make seven machines out of a fa
 
 ---
 
-*More articles: [Better pictures, judged blind](judged-blind.md) · [The honest countdown](wait-time.md) · [Three products in two months](three-products.md) · [all articles](README.md)*
+*More articles: [Image quality: blind tests and a switched-off AI layer](judged-blind.md) · [Estimating wait time over a volunteer GPU queue](wait-time.md) · [Design history: from a Windows XP desktop to a laundromat](design-history.md) · [all articles](README.md)*

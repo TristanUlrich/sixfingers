@@ -1,4 +1,4 @@
-# Two worlds: a photographic room over an interface built in whole pixels
+# Visual system: a photographic scene under a whole-pixel interface
 
 Most of the engineering notes in this repository are about a single hard problem. This one is about a rule that runs through the whole of [SIXFINGERS](https://sixfingers.art) and decides how almost every pixel on the screen is made. The page is two layers that are not allowed to touch: a photograph of a laundromat, and an interface drawn entirely in whole pixels on top of it. Keeping them strictly apart is what makes the site look like one deliberate object rather than a website with a nice background.
 
@@ -6,7 +6,7 @@ The reason it is built this way is the thing the site is about. Image models fro
 
 ## The room is a photograph, never CSS
 
-The laundromat is one image of 6336 by 3564 pixels, generated with an image model and then retouched area by area: the neon, the INSTRUCTIONS sign, the names on the machine plates, the coin slot. It is relit into day, sunset and night, and each version is cut into layers (the wall without its machines, each drum without its door, each door on its own hinge, an out-of-order version of every machine). At rest a machine is simply part of the photograph, pixel for pixel; its own layers are composited back only while it shakes, opens or washes. How that photograph is drawn without tiling artifacts, and why it became a GPU texture, is its own note: [The grey squares](grey-squares.md).
+The laundromat is one image of 6336 by 3564 pixels, generated with an image model and then retouched area by area: the neon, the INSTRUCTIONS sign, the names on the machine plates, the coin slot. It is relit into day, sunset and night, and each version is cut into layers (the wall without its machines, each drum without its door, each door on its own hinge, an out-of-order version of every machine). At rest a machine is simply part of the photograph, pixel for pixel; its own layers are composited back only while it shakes, opens or washes. How that photograph is drawn without tiling artifacts, and why it became a GPU texture, is its own note: [Rendering the laundromat on phones](grey-squares.md).
 
 The rule for the room is that nothing in it is ever drawn in code. An object that belongs in the laundromat (a note stuck to a machine, a coin slot, dried paint) is painted into the photograph and relit with it. It is never a CSS box dressed up to look photographic, because a drawn object next to a real one reads instantly as fake, and it was refused more than once for exactly that reason.
 
@@ -45,4 +45,4 @@ The interface and the font live in the private repository (`js/laverie/pixel.js`
 
 ---
 
-*More engineering notes: [The grey squares](grey-squares.md) · [The honest countdown](wait-time.md) · [The word guard](../tools/WORD-GUARD.md) · [all notes](README.md)*
+*More engineering notes: [Rendering the laundromat on phones](grey-squares.md) · [Estimating wait time over a volunteer GPU queue](wait-time.md) · [A homoglyph-aware word filter](../tools/WORD-GUARD.md) · [all notes](README.md)*

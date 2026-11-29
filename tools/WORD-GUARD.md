@@ -1,4 +1,4 @@
-# The word guard
+# A homoglyph-aware word filter, held to a table of real cases
 
 **A small, measured defence against one thing only: SIXFINGERS printing a racist
 word or a call to hatred in its own chrome, or saying one out loud under its own

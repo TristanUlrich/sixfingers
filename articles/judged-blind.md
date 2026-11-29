@@ -1,4 +1,4 @@
-# Better pictures, judged blind: the AI layer I built and then switched off
+# Image quality on the AI Horde: blind tests, and a prompt-rewriting layer I switched off
 
 By late October 2026, [SIXFINGERS](https://sixfingers.art) had a problem that no amount of interface polish could hide. Too many pictures came back looking unfinished: soft, smudged, sometimes a grey paste where a face should be. The site is built around the charm of early image models getting things wrong, and a six-fingered hand is part of that charm. Mush is not. Mush is just a bad picture.
 
@@ -65,4 +65,4 @@ Two habits I would carry to any applied-AI work from this:
 
 ---
 
-*More articles: [Seven machines, one family of models](seven-machines.md) · [What I took out](what-i-took-out.md) · [The honest countdown](wait-time.md) · [all articles](README.md)*
+*More articles: [Choosing image models by measured latency](seven-machines.md) · [Removed features and why](what-i-took-out.md) · [Estimating wait time over a volunteer GPU queue](wait-time.md) · [all articles](README.md)*

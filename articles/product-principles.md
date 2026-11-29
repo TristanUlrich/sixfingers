@@ -1,10 +1,10 @@
-# Measured, honest, responsible: the rules the product keeps
+# Product rules: measured numbers, no dark patterns, AI labelling, privacy
 
 The other notes in this [notebook](README.md) are about how parts of [SIXFINGERS](https://sixfingers.art) are built. This one is about how it is run. It is a short set of rules I decided and hold the whole product to, and they are the part I would defend in a room: not the code, the judgment behind it. Each one below is a choice, and each is enforced rather than merely stated.
 
 ## Every number on the screen is measured
 
-The site never prints a figure nobody took. Volunteer counts, queue sizes and wait times come from the Horde; wash times come from real washes; and when there is nothing reliable to show, the display stays blank rather than guessing. The wait estimate is refit from recorded washes rather than tuned by feel, and that is written up on its own in [The honest countdown](wait-time.md). "No invented numbers" sounds obvious until you notice how many interfaces round a guess up to look confident. This one would rather show nothing.
+The site never prints a figure nobody took. Volunteer counts, queue sizes and wait times come from the Horde; wash times come from real washes; and when there is nothing reliable to show, the display stays blank rather than guessing. The wait estimate is refit from recorded washes rather than tuned by feel, and that is written up on its own in [Estimating wait time over a volunteer GPU queue](wait-time.md). "No invented numbers" sounds obvious until you notice how many interfaces round a guess up to look confident. This one would rather show nothing.
 
 ## No dark patterns, on purpose
 
@@ -16,7 +16,7 @@ Every picture you download carries a visible "AI · SIXFINGERS" mark and the IPT
 
 ## Safe to open, safe to read
 
-Two of the harder problems here are safety problems, and both are solved with written tables rather than good intentions. [The word guard](../tools/WORD-GUARD.md) keeps the site from ever printing a slur in its own chrome, homoglyph-aware and careful never to refuse a real person's name. [A machine is data, never code](catalogue.md) is how the catalogue can be extended by strangers, whose entries the site will then call, without that becoming a server-side request forgery or an injection hole. In both, the rules exist in two copies and are held to a written set of cases, so the copy that is checked cannot drift from the copy that runs.
+Two of the harder problems here are safety problems, and both are solved with written tables rather than good intentions. [A homoglyph-aware word filter](../tools/WORD-GUARD.md) keeps the site from ever printing a slur in its own chrome, homoglyph-aware and careful never to refuse a real person's name. [Securing a community catalogue](catalogue.md) is how the catalogue can be extended by strangers, whose entries the site will then call, without that becoming a server-side request forgery or an injection hole. In both, the rules exist in two copies and are held to a written set of cases, so the copy that is checked cannot drift from the copy that runs.
 
 ## Private by default
 
@@ -32,4 +32,4 @@ It is a static site with almost no server: the pages are served as they are, acc
 
 ---
 
-*More engineering notes: [The grey squares](grey-squares.md) · [Two worlds](two-worlds.md) · [The honest countdown](wait-time.md) · [The word guard](../tools/WORD-GUARD.md) · [A machine is data, never code](catalogue.md) · [all notes](README.md)*
+*More engineering notes: [Rendering the laundromat on phones](grey-squares.md) · [Visual system: a photographic scene under a whole-pixel interface](two-worlds.md) · [Estimating wait time over a volunteer GPU queue](wait-time.md) · [A homoglyph-aware word filter](../tools/WORD-GUARD.md) · [Securing a community catalogue](catalogue.md) · [all notes](README.md)*

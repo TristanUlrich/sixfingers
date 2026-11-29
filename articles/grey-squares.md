@@ -1,4 +1,4 @@
-# The grey squares: debugging a GPU memory ceiling on mobile
+# Rendering the laundromat on phones: from a tiled DOM surface to one WebGL texture
 
 This is an engineering write-up of the hardest problem I solved while building [SIXFINGERS](https://sixfingers.art), a browser-based image-generation site dressed as a laundromat. You move through a room that is a single photograph, six thousand pixels wide, by panning and zooming it. On a desktop it was smooth. On a mid-range Android phone it broke, in a way that took me two weeks to understand, because the fix was not a smaller version of what I kept trying. It was a different way of building the room.
 
@@ -152,4 +152,4 @@ The full internal note on the renderer, and the engine itself, are in the privat
 
 ---
 
-*More engineering notes: [Two worlds](two-worlds.md) · [The honest countdown](wait-time.md) · [The word guard](../tools/WORD-GUARD.md) · [all notes](README.md)*
+*More engineering notes: [Visual system: a photographic scene under a whole-pixel interface](two-worlds.md) · [Estimating wait time over a volunteer GPU queue](wait-time.md) · [A homoglyph-aware word filter](../tools/WORD-GUARD.md) · [all notes](README.md)*

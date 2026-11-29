@@ -1,4 +1,4 @@
-# A machine is data, never code: opening a catalogue to strangers
+# Securing a community catalogue: data-only records against SSRF and injection
 
 The open side of [SIXFINGERS](https://sixfingers.art) is a catalogue of picture machines. Anyone can propose one: a model on the [AI Horde](https://aihorde.net), or a machine with its own address that the site will then call to make pictures. That second part is the dangerous one. A website that fetches an address a stranger supplied, with parameters a visitor typed, is a textbook server-side request forgery and injection surface. This note is about the one principle that makes it safe to open at all, and the specific refusals that enforce it. All of the code here is in this repository: [`tools/check-source.py`](../tools/check-source.py), the same rules the site applies, with no dependencies.
 
@@ -79,4 +79,4 @@ The site's copy of these rules is in the private repository (`js/sources.js`). T
 
 ---
 
-*More engineering notes: [The grey squares](grey-squares.md) · [Two worlds](two-worlds.md) · [The honest countdown](wait-time.md) · [The word guard](../tools/WORD-GUARD.md) · [all notes](README.md)*
+*More engineering notes: [Rendering the laundromat on phones](grey-squares.md) · [Visual system: a photographic scene under a whole-pixel interface](two-worlds.md) · [Estimating wait time over a volunteer GPU queue](wait-time.md) · [A homoglyph-aware word filter](../tools/WORD-GUARD.md) · [all notes](README.md)*

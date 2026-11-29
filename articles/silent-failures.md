@@ -1,4 +1,4 @@
-# Failures that look like success
+# Silent failures: bugs that returned valid results, and the checks that replaced trust
 
 The bugs that cost [SIXFINGERS](https://sixfingers.art) the most time were not the ones that crashed. A crash is loud: something turns red, you read the message, you fix it. The expensive ones returned a result that was perfectly valid and perfectly wrong, and nothing anywhere turned red. An empty wall that looked like a quiet day. A deploy that "succeeded" and changed nothing. A test suite that stayed green while testing the wrong thing.
 
@@ -28,7 +28,7 @@ After the fourth or fifth of these, I stopped treating them as bad luck and star
 ## When a rule exists twice
 
 **Two checkers that disagreed (late August).** The rules for what a catalogue entry may contain exist twice: once in Python for the public repository, once in JavaScript inside the site. They drifted apart, and the only real entry in the catalogue at the time was refused by the site. Each checker, on its own, was "working".
-*Habit:* when a rule has to live in two places, neither copy is the reference. A written table of cases is: 35 entries, each marked as accepted or refused, and both checkers are held to it on every change. The full story is in [A machine is data, never code](catalogue.md).
+*Habit:* when a rule has to live in two places, neither copy is the reference. A written table of cases is: 35 entries, each marked as accepted or refused, and both checkers are held to it on every change. The full story is in [Securing a community catalogue](catalogue.md).
 
 **The test that read a stale copy.** A test page for the word guard stayed green after the guard was rewritten, because it was loading a cached copy of the old list. The raw-file service GitHub uses keeps files for five minutes, and three uploads were redone for nothing before that was understood.
 *Habit:* tests import what they test from an address that changes with every version, and the site does the same for its own files: every script and stylesheet carries a version stamp, re-stamped after every edit, so a browser can never mix an old module with a new one.
@@ -66,4 +66,4 @@ The broader lesson is the one I now apply to every project: the failure to fear 
 
 ---
 
-*More articles: [The grey squares](grey-squares.md) · [A machine is data, never code](catalogue.md) · [Running it alone](running-it.md) · [all articles](README.md)*
+*More articles: [Rendering the laundromat on phones](grey-squares.md) · [Securing a community catalogue](catalogue.md) · [Operating a live product alone](running-it.md) · [all articles](README.md)*

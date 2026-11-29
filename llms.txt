@@ -17,7 +17,7 @@
 
 ## Articles (how it was decided, built and run)
 - [articles/](articles/): index of the twelve write-ups, grouped by theme.
-- [articles/three-products.md](articles/three-products.md): the project's history, from a placeholder to a Windows XP desktop to a laundromat, and what never changed.
+- [articles/design-history.md](articles/design-history.md): the project's history, from a placeholder to a Windows XP desktop to a laundromat, and what never changed.
 - [articles/what-i-took-out.md](articles/what-i-took-out.md): features built and then removed on purpose (rarity, loyalty card, global queue position, rating), and why.
 - [articles/product-principles.md](articles/product-principles.md): the product rules: measured numbers, no dark patterns, AI-labelled output, privacy by default.
 - [articles/running-it.md](articles/running-it.md): operating the live site alone: self-reporting, the dashboard's computed alarms, priority codes.

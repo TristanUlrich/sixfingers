@@ -1,4 +1,4 @@
-# Running it alone: the dashboard, the feedback loops and the alarms
+# Operating a live product alone: telemetry, alerts and a private dashboard
 
 Building [SIXFINGERS](https://sixfingers.art) was one job. Keeping it working for strangers, on a network of volunteer computers that changes from hour to hour, is another, and there is no team for it: just me, a static site, a hosted database and a few tiny server functions. This article is about that second job. It is the least visible part of the project and, for the kind of work I want to do, probably the most relevant: deciding what to measure, what deserves an alarm, and what to do when a number moves.
 
@@ -6,10 +6,10 @@ Building [SIXFINGERS](https://sixfingers.art) was one job. Keeping it working fo
 
 A product you cannot see is a product you are guessing about. SIXFINGERS sends back four kinds of information, all anonymous, all bounded, and all switchable off in the visitor's profile:
 
-- **Every real wash.** The machine, how the wash ended (finished, stopped, failed, timed out), the wait that was announced, the line and the work as they really were, the state of the Horde when it started, and whether it was a phone. No name, no identifier. This is what the wait estimate is refit from; the method is in [The honest countdown](wait-time.md).
+- **Every real wash.** The machine, how the wash ended (finished, stopped, failed, timed out), the wait that was announced, the line and the work as they really were, the state of the Horde when it started, and whether it was a phone. No name, no identifier. This is what the wait estimate is refit from; the method is in [Estimating wait time over a volunteer GPU queue](wait-time.md).
 - **Errors on visitors' devices.** When the site breaks somewhere, it sends the error, the file and line, and a rough description of the device (system, browser, screen size), at most five times per visit.
 - **Messages.** A "tell us" page sends an idea or a problem straight to me, with the screen size and browser, never a name.
-- **A diagnostic mode.** Opening the site with `?diagnostic` makes a phone measure itself and send the report. It is how I learned that my own phone drew almost every frame on time and that its bugs were display defects (grey or black squares, flicker) that a laptop does not reproduce, which pointed straight at the GPU work described in [The grey squares](grey-squares.md).
+- **A diagnostic mode.** Opening the site with `?diagnostic` makes a phone measure itself and send the report. It is how I learned that my own phone drew almost every frame on time and that its bugs were display defects (grey or black squares, flicker) that a laptop does not reproduce, which pointed straight at the GPU work described in [Rendering the laundromat on phones](grey-squares.md).
 
 Everything that arrives goes in through functions that check and bound every field, cap how many rows can arrive per hour, and delete anything older than three years. The database itself cannot be read from the public site at all.
 
@@ -63,4 +63,4 @@ The lesson I take from this part of the project is that operating a product is m
 
 ---
 
-*More articles: [Failures that look like success](silent-failures.md) · [The honest countdown](wait-time.md) · [Measured, honest, responsible](product-principles.md) · [all articles](README.md)*
+*More articles: [Silent failures](silent-failures.md) · [Estimating wait time over a volunteer GPU queue](wait-time.md) · [Product rules](product-principles.md) · [all articles](README.md)*
