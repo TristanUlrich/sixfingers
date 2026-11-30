@@ -86,7 +86,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # The full history, not the default single commit. Each record's `by` and `at`
+      # come from `git log -1 -- <file>`, and in a shallow clone that answers with the
+      # only commit there is: the latest one, usually this robot's own previous run.
+      # Every run then saw a new date, rewrote feed.json and committed it, and the
+      # next run saw that commit as the new date (found 30 November 2026: 764 of the
+      # repository's 842 commits were this loop, and every record was credited to
+      # sixfingers-bot).
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Count the votes and gather the records
         env:
