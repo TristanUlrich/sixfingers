@@ -4,15 +4,33 @@ This is an engineering write-up of the hardest problem I solved while building [
 
 The bug is worth writing down for its shape rather than its details. It is a precise example of the difference between making an architecture cheaper and choosing an architecture the platform was built to run, and of how long you can make real progress on the first while the second is what actually needs to change.
 
-## The scene, and why it is heavy
+**Contents**
+
+1. [Why the room is heavy](#why-the-room-is-heavy)
+2. [A bug that only appeared on the phone](#a-bug-that-only-appeared-on-the-phone)
+3. [Seeing a bug I could not profile](#seeing-a-bug-i-could-not-profile)
+4. [Two weeks of correct fixes that changed nothing](#two-weeks-of-correct-fixes-that-changed-nothing)
+5. [How a browser rasterizes a large, scaled surface](#how-a-browser-rasterizes-a-large-scaled-surface)
+6. [Rebuilding the room as one GPU texture](#rebuilding-the-room-as-one-gpu-texture)
+7. [Inside the renderer](#inside-the-renderer)
+8. [Trade-offs and limits](#trade-offs-and-limits)
+9. [Measured impact](#measured-impact)
+10. [Verifying the visuals did not change](#verifying-the-visuals-did-not-change)
+11. [Fix the shape before the details](#fix-the-shape-before-the-details)
+
+## Why the room is heavy
 
 The laundromat is not drawn in code. It is one photograph of 6336 by 3564 pixels that I generated and then retouched area by area, relit into day, sunset and night versions, and cut into layers: the wall without its machines, each drum without its door, each door on its own hinge, and an out-of-order version of every machine. At rest, a machine is simply part of the photograph. When it shakes, opens or washes, its layers are composited back on top, aligned to the pixel.
 
 The whole room lives in a page element of that full size, and a single CSS transform scales and translates it to fit your screen. That one decision, a very large element moved and scaled with a transform, is the root of everything that follows. It is also what kept the rest of the site simple, because every coordinate in the code is then just a pixel of that one image. The cost of it was invisible on the hardware I developed on, and it fell entirely on the device least able to pay it.
 
-## The symptom: artifacts that only appeared on real hardware
+## A bug that only appeared on the phone
 
 The bug reported itself as grey rectangles. During a zoom, while sliding from one machine to the next, or on the way back from a full-screen page, parts of the room would turn into flat grey patches, occasionally black, and repaint themselves roughly half a second late. The effect compounded over time: the longer a session ran, the more often it happened. One machine washing was fine; two produced occasional artifacts; three made the site unusable, and the whole thing turned choppy alongside the flicker.
+
+<img src="../media/design/phone-grey-squares.jpg" width="900" alt="Eight frames from a five-minute screen recording on a mid-range Android phone, timestamped from 12 to 224 seconds: grey rectangles cover parts of the laundromat, a machine is half grey, a page stays black except for its title, the collection shows only some of its pictures, and the room ends with grey patches over the sign and the machines.">
+
+<sub>Frames from a five-minute recording on my phone, 23 October. From 12 seconds to 224 seconds the grey patches spread from the room to the pages and the collection: the signature of a memory pool running dry, not of slow code.</sub>
 
 The obstacle was that I could not reproduce it anywhere I could inspect it. On my Mac, in desktop Chrome, the room was flawless. The headless browsers I used for automated checks reported healthy frame times. Only the phone showed the fault, and a phone is the worst place to attach a profiler. That gap between environments was itself the first real clue, and I spent a week stepping over it: a defect that appears only under constrained memory, and only on a high-density display, is rarely a logic error. It is usually a resource ceiling that the roomy machines never reach.
 
@@ -37,7 +55,7 @@ Before I understood that, my approach was ordinary performance discipline, and o
 
 Every one of those changes was real, measurable, and an improvement, and each new version scored a little better on the bench. After every single one, the report from the phone was identical: the grey squares are still there. That pattern, a series of individually correct optimizations that keep moving the benchmark and never move the symptom, is the part worth keeping. It is the signal that you are tuning inside the wrong structure, where every change pays off on paper and fails in the hand. I treated it as a backlog of things to make cheaper for a week and a half before I let myself ask whether the structure itself was the fault.
 
-## The root cause: how a browser rasterizes a large, scaled surface
+## How a browser rasterizes a large, scaled surface
 
 A browser does not paint a page as one bitmap. It divides the painted content into tiles, rasterizes the ones it expects you to need, and keeps them in a bounded pool of GPU memory. It holds a budget for the tiles currently on screen and a second, larger budget for a margin around them, so that scrolling feels instant. When what you are looking at demands more tiles than the pool allows, the compositor evicts tiles and shows a placeholder, a flat grey fill, until it can rasterize them again. In Chromium this logic lives in `cc/tiles/tile_manager.cc`, and the artifact has a name: checkerboarding.
 
@@ -47,7 +65,7 @@ This is also why the desktop hid the problem. On a machine with plenty of RAM, C
 
 None of my optimizations had changed any of this. They each lowered the total memory the page used, which is why the bench improved, but not one changed the fact that the room was a giant surface built to be tiled. I was lowering the water level in a tank with a hole in the bottom. The right question was never how to use less memory; it was whether a zoomable, pannable, full-bleed photograph should be a tiled DOM surface at all. Figma answered that same question in 2015 when they moved their canvas off the DOM, on the grounds that the DOM is built to scroll, not to zoom. I had arrived at their conclusion from the far end of it, two weeks late.
 
-## The rebuild: the room as a single GPU texture
+## Rebuilding the room as one GPU texture
 
 The fix was to stop asking the browser to tile the room, and to hand the photograph to the GPU the way a game engine does.
 
@@ -140,9 +158,13 @@ These are point-in-time measurements on one device, and GPU memory figures move 
 
 A rewrite of the rendering path is only acceptable if the result is identical, so I checked that it was instead of trusting it. I compared the old and new room screen by screen: under 0.5 percent of pixels differ, and only along the edges, where sampling a texture and tiling a DOM element round the last fraction of a pixel differently. I also recorded a full wash frame by frame on both paths, to confirm the machine layers still line up with the photograph during motion, which is the one place a sub-pixel camera mismatch would show.
 
-On the phone, the grey squares were gone. The site is smoother everywhere, including on the desktop it was already fine on. For the first time the app is genuinely usable on a phone, which is where most people open it.
+<img src="../media/design/phone-slide.gif" width="300" align="right" alt="The laundromat at a phone's size, sliding from High Gloss to Cinematic, Photographic and Brushwork and back, the panel under each machine changing colour, with no grey patches.">
 
-## The lesson: fix the shape before the details
+On the phone, the grey squares were gone. The site is smoother everywhere, including on the desktop it was already fine on. For the first time the app is genuinely usable on a phone, which is where most people open it. The clip on the right was filmed on the live site at a phone's size: sliding from one machine to the next, the exact gesture that used to tear the room apart.
+
+<br clear="right">
+
+## Fix the shape before the details
 
 The useful part of this is not WebGL. It is the week and a half before it.
 
