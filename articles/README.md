@@ -8,7 +8,7 @@ If you only have time for two, read **[Design history](design-history.md)** for 
 
 | Article | The problem it answers |
 |---|---|
-| **[Design history: from a Windows XP desktop to a laundromat](design-history.md)** | Every interface the site has had and every iteration inside it: the mark, the folders, 112 desktop icons, the opening ritual, the laundromat's panel, coins and motion. Re-rendered from the original code, framed by the psychology of waiting. |
+| **[Design history: from a Windows XP desktop to a laundromat](design-history.md)** | How the laundromat's interface was designed around the psychology of waiting (the room, the machine panel, the coins, the motion) and what it took to run it smoothly on a phone, then what the Windows XP desktop before it taught. |
 | **[Removed features and why](what-i-took-out.md)** | The rarity ranks, the loyalty card, the "500 people ahead of you" and the rest: features built, then removed on purpose, and the four questions behind each cut. |
 | **[Product rules](product-principles.md)** | The rules the product is run by, beyond the code: no invented number, no dark pattern, every picture labelled as AI, private by default, accessible, and kind to the volunteers who power it. |
 | **[Operating a live product alone](running-it.md)** | Operating a live product without a team: what the site reports about itself, the computed alarms on the dashboard, its security, and the decisions it changed. |
