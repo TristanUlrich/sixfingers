@@ -16,7 +16,7 @@ After the fourth or fifth of these, I stopped treating them as bad luck and star
 
 ## The robot that was still committing
 
-This public repository has a small robot, a GitHub Actions workflow, that rebuilds `feed.json` from the catalogue records and from GitHub Discussions. The site reads that file to show the community's proposals and their votes. In early September I noticed that the robot committed every hour whether or not anything had changed, and fixed it. The earlier version of this note told that story as finished.
+This public repository has a small robot, a GitHub Actions workflow, that rebuilds `feed.json` from the catalogue records and from GitHub Discussions. The Windows version of the site read that file to show the community's proposals and their votes; the laundromat has not brought the community catalogue back yet, but the feed is kept up to date for when it does. In early September I noticed that the robot committed every hour whether or not anything had changed, and fixed it. The earlier version of this note told that story as finished.
 
 Checking the note against the repository's real history on 30 November said otherwise. The robot had kept going for another week at 24 commits a day, and was still committing several times a day when I looked. Out of 844 commits in the repository, 765 were the robot writing `feed: recompte`, and the real changes were buried underneath.
 
@@ -33,7 +33,7 @@ who  = subprocess.check_output(['git', 'log', '-1', '--format=%an', '--', str(f)
 when = subprocess.check_output(['git', 'log', '-1', '--format=%aI', '--', str(f)]).decode().strip()
 ```
 
-That is correct on a normal clone. But `actions/checkout` downloads a single commit by default, to be fast, and in a clone that has only one commit, the answer to "which commit last touched this file" is always that one commit: the latest, which was usually the robot's own previous run. So every run saw a new author and a new date on every record, wrote a "changed" file, committed it, and handed the next run a new latest commit. The loop fed itself, and it had a visible symptom nobody had noticed: on the site, every catalogue record was credited to `sixfingers-bot` instead of the person who wrote it.
+That is correct on a normal clone. But `actions/checkout` downloads a single commit by default, to be fast, and in a clone that has only one commit, the answer to "which commit last touched this file" is always that one commit: the latest, which was usually the robot's own previous run. So every run saw a new author and a new date on every record, wrote a "changed" file, committed it, and handed the next run a new latest commit. The loop fed itself, and it had a visible symptom nobody had noticed: in the feed, every catalogue record was credited to `sixfingers-bot` instead of the person who wrote it.
 
 The fix is one line, and the comment above it records why:
 
