@@ -144,7 +144,7 @@ Motion went through more rounds than anything else, partly because it cannot be 
 
 The words of the prompt are pulled into the drum one by one, each letter aiming for its own point inside and clipped by the lip of the door as it passes. The drum itself is a small physics simulation at the scale of a real 50 cm drum, with gravity, a wall that drags the letters by friction, three paddles, and letters that collide and stack. The water was a later addition that I kept as soon as I saw it: under water a letter weighs four times less, the current carries it, and small eddies lift it off the bottom. Only the machine ever shakes, never the room, and with less shaking and more rotation than in the first versions, because a screen that shakes is a gimmick whereas a machine that wobbles because its load is off-centre is simply physics.
 
-<img src="../media/design/drum-water.gif" width="330" align="right" alt="A close-up of the High Gloss porthole during a wash: pixel letters float and tumble in a layer of water at the bottom of the drum, then the drum spins and lifts them.">
+<img src="../media/design/drum-water.gif" width="330" alt="A close-up of the High Gloss porthole during a wash: pixel letters float and tumble in a layer of water at the bottom of the drum, then the drum spins and lifts them.">
 
 The water is a few lines of physics applied to every letter on every step, and it is what makes the letters float and fall back instead of piling up against the wall. Here is the part that decides how a letter behaves under the surface (identifiers translated from French; the logic is as it runs):
 
@@ -169,7 +169,6 @@ if (under) {
 
 The water level itself follows the cycle (higher while soaking and washing, lower while rinsing, gone during the spin) and tilts with the drum's rotation, so the surface moves the way water does.
 
-<br clear="right">
 
 The end of a wash is announced by a glow inside the porthole, like a chest about to be opened in a video game, which replaced the rays and sparks of the early versions and says "ready" without a word. Holding the door then builds pressure in four steps, with the machine trembling, the door bulging, a gauge filling on the red display, the edges of the screen darkening, the metal groaning and the phone vibrating, until the door slams open on its spring, steam escapes, and the pictures arrive like the front page of a newspaper spinning into view in an old film. The whole sequence is in the [video at the top of the project page](../README.md).
 
