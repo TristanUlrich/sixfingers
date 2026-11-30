@@ -158,8 +158,6 @@ These are point-in-time measurements on one device, and GPU memory figures move 
 
 A rewrite of the rendering path is only acceptable if the result is identical, so I checked that it was instead of trusting it. I compared the old and new room screen by screen: under 0.5 percent of pixels differ, and only along the edges, where sampling a texture and tiling a DOM element round the last fraction of a pixel differently. I also recorded a full wash frame by frame on both paths, to confirm the machine layers still line up with the photograph during motion, which is the one place a sub-pixel camera mismatch would show.
 
-<img src="../media/design/phone-slide.gif" width="300" align="right" alt="The laundromat at a phone's size, sliding from High Gloss to Cinematic, Photographic and Brushwork and back, the panel under each machine changing colour, with no grey patches.">
-
 On the phone, the grey squares were gone. The site is smoother everywhere, including on the desktop it was already fine on. For the first time the app is genuinely usable on a phone, which is where most people open it. The clip on the right was filmed on the live site at a phone's size: sliding from one machine to the next, the exact gesture that used to tear the room apart.
 
 <br clear="right">
