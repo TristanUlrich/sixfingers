@@ -11,15 +11,17 @@ This article starts with the interface that exists today, a laundromat, because 
 1. [Designing for a wait](#1-designing-for-a-wait)
 2. [Why a laundromat](#2-why-a-laundromat)
 3. [A room built from one photograph](#3-a-room-built-from-one-photograph)
-4. [The machine panel](#4-the-machine-panel)
-5. [Coins as a fair quota](#5-coins-as-a-fair-quota)
-6. [Motion with weight](#6-motion-with-weight)
-7. [Making the animation affordable on a phone](#7-making-the-animation-affordable-on-a-phone)
-8. [The pixel interface](#8-the-pixel-interface)
-9. [Small problems that took the longest](#9-small-problems-that-took-the-longest)
-10. [Before the laundromat: the Windows XP desktop](#10-before-the-laundromat-the-windows-xp-desktop)
-11. [Why the desktop was replaced](#11-why-the-desktop-was-replaced)
-12. [What carries over](#12-what-carries-over)
+4. [A prompt line without a box](#4-a-prompt-line-without-a-box)
+5. [The machine panel](#5-the-machine-panel)
+6. [Coins as a fair quota](#6-coins-as-a-fair-quota)
+7. [Motion with weight](#7-motion-with-weight)
+8. [Sound](#8-sound)
+9. [Making the animation affordable on a phone](#9-making-the-animation-affordable-on-a-phone)
+10. [The pixel interface and the phone](#10-the-pixel-interface-and-the-phone)
+11. [Small problems that took the longest](#11-small-problems-that-took-the-longest)
+12. [Before the laundromat: the Windows XP desktop](#12-before-the-laundromat-the-windows-xp-desktop)
+13. [Why the desktop was replaced](#13-why-the-desktop-was-replaced)
+14. [What carries over](#14-what-carries-over)
 
 ---
 
@@ -74,9 +76,30 @@ A photograph cannot move, so this one was cut into layers that let it pretend to
 </tr>
 </table>
 
+<table>
+<tr>
+<td width="50%"><img src="../media/room-sunset.jpg" alt="The laundromat at sunset, warm orange light across the floor and the machines."></td>
+<td width="50%"><img src="../media/room-night.jpg" alt="The laundromat at night, blue and dim, the pink neon doing most of the work."></td>
+</tr>
+<tr>
+<td><sub>Sunset: the same photograph, relit, every layer redone to match.</sub></td>
+<td><sub>Night: the neon carries the room, and the out-of-order signs are relit too.</sub></td>
+</tr>
+</table>
+
 The first evening also produced a few ideas that did not survive the night, and they were useful precisely because they defined the rule that everything else follows. A cream text box for typing, instant photos that developed slowly on the floor, a clothesline to hang them on and the reflection of passing headlights were all charming, but none of them belonged either to the photograph or to the pixel interface drawn on top of it, and a drawn object next to a real photograph reads as fake immediately. From then on the room and the interface were kept strictly apart, which is described in [Visual system: a photographic scene under a whole-pixel interface](two-worlds.md). The developing photos had a second problem worth naming: they added a wait after the wait, delaying the very moment the whole experience exists for.
 
-## 4. The machine panel
+## 4. A prompt line without a box
+
+The most intimidating moment in any generator is the empty field: a blinking cursor and no idea what to type. SIXFINGERS has no text box at all. The prompt is written directly on the tiles of the floor, after a pink chevron, in the same pixel typeface as the rest of the interface. When the line is empty, ideas type themselves in grey, one after another, as if someone were thinking out loud, and the Tab key takes the one on screen.
+
+<img src="../media/design/prompt-ideas.gif" width="900" alt="The bottom of the laundromat at sunset: on the floor, after a pink chevron, grey ideas type themselves letter by letter, are erased and replaced by the next one.">
+
+<sub>Filmed on the live site: ideas typing themselves on the floor while the line is empty.</sub>
+
+There were 1,572 ideas at launch and there are about 3,000 now, sorted into families (animals, food, cinema, games, places, art history, and the classics of AI image making such as "Will Smith eating spaghetti" or "an avocado armchair"), some written for one machine in particular, and all passed through the [word filter](../tools/WORD-GUARD.md) before shipping. They solve the blank page without a single line of instruction: a newcomer sees what is possible and what tone the site has before typing anything. They also stop after two minutes without a gesture, because a page that keeps animating when nobody is looking is spending someone's battery for nothing.
+
+## 5. The machine panel
 
 Clicking a machine does not start anything. The camera walks up to it and a panel opens beside it, and Escape steps back again, so that choosing is a deliberate, reversible act before any coin is spent. The panel is the most iterated object in the laundromat, and the version on the right below is its fifth.
 
@@ -95,9 +118,17 @@ The first version was a ticket that showed the visitor's position in the Horde's
 
 The final panel follows a handful of rules, each of which came from a specific problem. It has a single structure for both states: a title, one line that shows the model before a wash and the current step during it, a middle area that holds the description (cut at the last full line, with a "more" to unfold it) or, during a wash, the sentence and six squares that fill as the pictures arrive, then three numbers in boxes and the button at the bottom. Because the numbers sit in exactly the same place before and during a wash, the eye never has to look for them twice, and because there is no intermediate state, Stop and Step back are available from the moment the coin drops. The panel takes the colour of its machine and covers exactly the neighbouring machine, so it visibly belongs to the one you chose. The three numbers are all measured: how long a wash would take now, how many requests are ahead, and how many volunteers are running the model. How the first of them is estimated is the subject of [Estimating wait time over a volunteer GPU queue](wait-time.md).
 
+<img src="../media/design/squares-filling.gif" width="460" align="right" alt="The High Gloss panel during a wash, sped up: the status changes from Your turn to generating to Last picture to Spinning, the six squares fill one by one with small pixelated previews of the real pictures, and the countdown falls from 0:59 to 0:04.">
+
+During a wash, the six squares are where the wait becomes legible. Each picture is requested separately, so the squares fill one by one as volunteers actually finish them, each showing a tiny 8 by 8 pixel preview of the real picture: dark while waiting, flickering in the machine's colour while being painted, filled when done. The status line moves from "Your turn" to "generating" to "Last picture" to "Spinning", and the countdown only ever goes down. The clip on the right is a real wash, sped up about eleven times.
+
+This is Maister's anxiety rule applied literally. At no point does the visitor have to wonder whether anything is happening, because every change on the panel corresponds to something that really happened on a volunteer's computer.
+
+<br clear="right">
+
 One decision on this panel captures a principle I now apply everywhere. The button was first labelled "Wash", which suited the world, and it was changed to "Generate". The scenery can be a laundromat, but the control that spends your coin has to say exactly what it does; in the same pass, "painting" became "generating" throughout the site. Metaphor belongs to the world, and plain language belongs to the controls.
 
-## 5. Coins as a fair quota
+## 6. Coins as a fair quota
 
 A free site running on volunteers' machines needs a limit, and the honest form of a limit is a quota. The design problem was making that quota feel fair rather than stingy. The answer was coins, and each of their rules was chosen with that feeling in mind: you arrive with six, the same number as the pictures in a wash; one wash costs one coin; one coin comes back every hour (it was every six hours at first, which felt punitive); and a wash that fails, or that you stop, gives its coin back. Bringing your own free Horde key removes the cost entirely, and the coin window explains how in three steps. The coins are gold, the heart for loved pictures is red, and yellow is used nowhere else in the interface, so gold always means "coin".
 
@@ -107,15 +138,52 @@ A free site running on volunteers' machines needs a limit, and the honest form o
 
 The coin was then made physical, because an abstract counter going from six to five feels like a deduction, whereas a coin you watch drop into a slot feels like a choice. It leaves the counter at the top of the screen, grows and spins as it travels, lands on its edge against the machine's coin slot (whose position was measured for each of the seven machines in the photograph), knocks, bounces back and slides in, while the red display blinks and the machine gives a small jolt. None of this is for sale. The window beside the coins says so in its first line: the site is free, with no ads and nothing to sell, and if you want to help it keep running you can leave a tip or lend a graphics card to the volunteers.
 
-## 6. Motion with weight
+## 7. Motion with weight
 
 Motion went through more rounds than anything else, partly because it cannot be judged from a still image, and partly because the first test browser froze animations whenever it was hidden, so the earliest versions were literally never seen moving. A recording tool was built so that every change could be watched at full speed, and the result is a set of movements that all obey the same idea: objects in the room move like real objects, with weight, and the pixel interface moves in clean steps.
 
 The words of the prompt are pulled into the drum one by one, each letter aiming for its own point inside and clipped by the lip of the door as it passes. The drum itself is a small physics simulation at the scale of a real 50 cm drum, with gravity, a wall that drags the letters by friction, three paddles, and letters that collide and stack. The water was a later addition that I kept as soon as I saw it: under water a letter weighs four times less, the current carries it, and small eddies lift it off the bottom. Only the machine ever shakes, never the room, and with less shaking and more rotation than in the first versions, because a screen that shakes is a gimmick whereas a machine that wobbles because its load is off-centre is simply physics.
 
+<img src="../media/design/drum-water.gif" width="330" align="right" alt="A close-up of the High Gloss porthole during a wash: pixel letters float and tumble in a layer of water at the bottom of the drum, then the drum spins and lifts them.">
+
+The water is a few lines of physics applied to every letter on every step, and it is what makes the letters float and fall back instead of piling up against the wall. Here is the part that decides how a letter behaves under the surface (identifiers translated from French; the logic is as it runs):
+
+```js
+const g = 9.8 * (R / 0.25);              // gravity at the scale of a 50 cm drum, in pixels per second squared
+
+const under = water.level > 0.03 && L.y > surfaceY + L.x * water.slope;
+if (under) {
+  L.vy += g * dt * 0.25;                 // under water a letter weighs four times less
+  const d = Math.hypot(L.x, L.y) || 1, tx = -L.y / d, ty = L.x / d;
+  const vt = L.vx * tx + L.vy * ty, current = spin * d * 0.4;
+  L.vx += tx * (current - vt) * 1.6 * dt; // the drum's current carries it round
+  L.vy += ty * (current - vt) * 1.6 * dt;
+  const brake = 1 - Math.min(0.5, 2.4 * dt);
+  L.vx *= brake; L.vy *= brake;          // the water slows it down
+  L.vx += (Math.random() - 0.5) * R * 1.6 * dt;   // small eddies lift it off the pile
+  L.vy += (Math.random() - 0.5) * R * 1.6 * dt;
+} else {
+  L.vy += g * dt;                        // in the air, full weight
+}
+```
+
+The water level itself follows the cycle (higher while soaking and washing, lower while rinsing, gone during the spin) and tilts with the drum's rotation, so the surface moves the way water does.
+
+<br clear="right">
+
 The end of a wash is announced by a glow inside the porthole, like a chest about to be opened in a video game, which replaced the rays and sparks of the early versions and says "ready" without a word. Holding the door then builds pressure in four steps, with the machine trembling, the door bulging, a gauge filling on the red display, the edges of the screen darkening, the metal groaning and the phone vibrating, until the door slams open on its spring, steam escapes, and the pictures arrive like the front page of a newspaper spinning into view in an old film. The whole sequence is in the [video at the top of the project page](../README.md).
 
-## 7. Making the animation affordable on a phone
+<img src="../media/design/door-hold.gif" width="600" alt="Holding the door of the glowing High Gloss machine at night: the porthole glows, the door bursts open and a painted picture of a cat in a tiny hat in front of a sunset flies out and settles in the middle of the screen.">
+
+<sub>Filmed on the live site at night: the glow, the held door, and the first of the six pictures.</sub>
+
+## 8. Sound
+
+Sound is half of what makes the room feel like a room, and the same rule applied to it as to the picture: real recordings rather than synthesised imitations. The washing, the rinsing, the spin, the draining and filling, the door unlocking, the shop bell, and the ambience of the room itself, recorded in two real laundromats (a busier one for the day and a calmer one for the night), are public-domain recordings from Freesound, credited by name in the legal notice. A script cuts them, loops them without an audible click and levels them all to the same loudness, so that nothing jumps out when a machine starts. Only the small interface sounds, the clicks and coins, are synthesised, because they belong to the pixel layer rather than to the room.
+
+Two constraints shaped how sound is loaded. Nothing plays, or even loads, before the visitor's first gesture, which browsers require anyway and which avoids greeting anyone with noise. And sounds are decoded one by one after that first gesture rather than all at once, because decoding every recording in one go was enough to freeze the first zoom onto a machine on a phone. The radio in the corner plays six real stations and connects to nothing until you switch it on, has its own volume, and falls silent with the rest of the site when you press M.
+
+## 9. Making the animation affordable on a phone
 
 Everything in the previous section has a cost, and on a mid-range phone that cost appeared as stutters, as grey or black rectangles where the room should have been, and as a site that got slower the longer it was used. Most visitors are on a phone, so the motion was only finished once it was cheap enough to run there, and getting it there was a sequence of measurements rather than guesses.
 
@@ -133,9 +201,29 @@ The rest came from measuring what the browser was actually doing during a wash, 
 | Layers in the collection window | 59 | 13 | icons drawn once into images instead of each being a live canvas |
 | Zooming onto a machine | frozen for 0.6 to 1.6 s | smooth at 60 frames per second | the room drawn once at the largest scale instead of re-decoded at each zoom level |
 
+Most of these changes are small decisions inside the animation loops. This is the loop that runs a drum, reduced to its decisions (identifiers translated):
+
+```js
+const frame = (t) => {
+  const dt = Math.min(1 / 30, (t - last) / 1000); last = t;
+  // seen from afar, a porthole under 140 points on screen: 30 fps and lighter physics, the eye sees no difference
+  const far = porthole.radius * 2 * scene.scale < 140;
+  skip = far ? !skip : false;
+  if (!skip && !document.hidden && !fullPageOpen() && scene.inFrame(i)) {
+    const steps = far ? 2 : Math.abs(spin) > 7 ? 8 : 4;  // more sub-steps when spinning fast, so the physics holds
+    for (let s = 0; s < steps; s++) step((far ? Math.min(1 / 15, dt * 2) : dt) / steps);
+    draw();
+    if (mode === 'rest' && settledFor(0.5)) { alive = false; return; }   // nothing moves any more: the loop ends
+  }
+  raf = requestAnimationFrame(frame);
+};
+```
+
+Every condition in that `if` is a measured saving: a hidden tab, a full-screen page covering the room and a machine outside the camera's frame all skip the work entirely, a distant porthole runs at half the rate, and once the letters have settled the loop does not idle, it stops. Inside `step`, the collisions between letters are resolved in five passes on a computer and three on a phone, a change made after an Android benchmark showed the collision passes taking half the time of a whole wash.
+
 The memory problem was the hardest and the most instructive, because the symptom (grey squares on a phone) never appeared on a laptop and every correct-looking optimisation changed nothing until the construction of the room itself was changed. It has its own article: [Rendering the laundromat on phones](grey-squares.md).
 
-## 8. The pixel interface
+## 10. The pixel interface and the phone
 
 Everything that is not the photograph is drawn in whole pixels, and over five versions in two days it settled into a small grammar. There is one pixel unit for the whole interface, computed once from the screen and counted in real device pixels on a phone, so that no element has finer or coarser pixels than its neighbour. There are three kinds of frame and no others: a window, rounded in steps of pixels rather than with a smooth curve; a button in relief; and a hollow, pressed-in area. Windows are centred, show one main thing, use few words, and never fall back on the "title on the left, text on the right" layout that every first draft reached for and that reads as a settings page. Titles are pink and text is a warm grey in every window, and capital letters appear only at the start of a sentence, never on a visitor's own words.
 
@@ -154,7 +242,19 @@ The controls are built to answer the hand. Buttons lift and press, icons hop, to
 
 The phone version is the one that matters most, and its first draft was bad: everything too big, the keyboard opening at every tap, no way to move between machines. The rebuild changed the framing rather than shrinking the desktop layout. The machine takes 80 percent of the width with its neighbours peeking in at the sides, the panel becomes a drawer on the floor, a swipe moves to the next machine, the prompt sits above the keyboard, and the text field no longer grabs focus on its own. The first visit is a guided wash that darkens the whole room except the one thing to touch, with two lines of text and no frame, and lets a newcomer see the whole cycle in about 36 seconds.
 
-## 9. Small problems that took the longest
+<table>
+<tr>
+<td width="56%"><img src="../media/design/laundromat-first-visit.jpg" alt="The first visit: the whole laundromat darkened except the orange Standard machine, with the words Pick this machine on the floor and a Skip link in the corner."></td>
+<td width="22%"><img src="../media/phone-machine.jpg" alt="The High Gloss machine on a phone, framed at 80 percent of the width with its panel below."></td>
+<td width="22%"><img src="../media/phone-washing.jpg" alt="The High Gloss machine washing on a phone, with the countdown in the panel."></td>
+</tr>
+<tr>
+<td><sub>The first visit: one machine lit, one line of instruction, a way to skip.</sub></td>
+<td colspan="2"><sub>On a phone: one machine, its panel as a drawer, a swipe to the next.</sub></td>
+</tr>
+</table>
+
+## 11. Small problems that took the longest
 
 Some of the most satisfying work in the room was on details that most visitors will never consciously notice.
 
@@ -183,7 +283,7 @@ A seam of three to four pixels ran under the plates, left by names pasted back f
 
 The radio began as a pixel drawing, which looked wrong in a photograph, so ten real radios were generated directly into the photograph of the floor and compared in place. The boombox won because it reads most immediately as a radio and stands out against the tiles, and when it then seemed to float, it was set down properly with a redrawn shadow and reflection. It plays six real stations and connects to nothing until you switch it on. The small red seven-segment display on each machine went through four meanings, from the number of volunteers to a measured time and finally to the estimated wait, with the fastest machine lit in green and dashes instead of a number whenever nothing reliable is available.
 
-## 10. Before the laundromat: the Windows XP desktop
+## 12. Before the laundromat: the Windows XP desktop
 
 The laundromat replaced a very different interface. From the 16th of August until the 12th of October, SIXFINGERS was a faithful Windows XP desktop on which pictures arrived as sealed packs that you opened, borrowing the pack-opening ritual of digital card games. It was the right instinct, since a pack turns the wait into anticipation, which is the most valuable kind of occupied time, and it produced several of the ideas the laundromat still uses.
 
@@ -230,7 +330,7 @@ New pack became a toaster because everyone knows its gesture: you put something 
 
 One of the rejected proposals for that last icon is worth mentioning. On the 31st of August, a washing machine was drawn, from my own suggestion of a porthole, with a control panel, dials and a chrome door. It lost to the lit screen. Six weeks later, the whole site became one.
 
-## 11. Why the desktop was replaced
+## 13. Why the desktop was replaced
 
 On the 17th of September I decided the site needed a new visual direction before it could be promoted, and three and a half weeks later it was replaced. The desktop looked good; it was the wrong shape for the problem, for reasons that are clearer in hindsight than they were at the time. Its metaphor required prior knowledge, since a 2000s desktop only feels familiar to people who used one, and for younger visitors and people who grew up on phones the knowing wink became a puzzle. Every feature opened a window that had to be moved, stacked and closed, which on a phone meant windows taking the whole screen. During a wait, precisely when attention should settle on one thing, the icons, the taskbar and the windows competed for it. The ritual was beautiful but disconnected from what was actually happening, a volunteer's graphics card painting the picture, so it sat on top of the wait instead of showing it. And XP's real dimensions mean small targets and small text, so every step towards comfort weakened the illusion that made it work.
 
@@ -245,7 +345,7 @@ Before that decision, the friction had been measured once already. On the 23rd o
 | The climax | knocking on a folder until it explodes | holding a door until it bursts |
 | On a phone | windows at full screen | designed first: one machine, a drawer, a swipe |
 
-## 12. What carries over
+## 14. What carries over
 
 Reading my own feedback across both interfaces, the same judgments come back each time, and they are the closest thing I have to a design method: one main thing per screen, with few words and no repeated controls; a sober, realistic setting with an exaggerated ritual inside it, because the contrast makes each half work; strict coherence in the pixel grain, the typeface and the palette, since relaxing any one of them makes the whole look like a template; the real artefact preferred over a drawn imitation, from my own cursor to a photographed laundromat and real recorded sounds; and every decision judged by comparison, in motion, on the device where it will be used.
 
