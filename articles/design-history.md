@@ -144,7 +144,21 @@ Motion went through more rounds than anything else, partly because it cannot be 
 
 The words of the prompt are pulled into the drum one by one, each letter aiming for its own point inside and clipped by the lip of the door as it passes. The drum itself is a small physics simulation at the scale of a real 50 cm drum, with gravity, a wall that drags the letters by friction, three paddles, and letters that collide and stack. The water was a later addition that I kept as soon as I saw it: under water a letter weighs four times less, the current carries it, and small eddies lift it off the bottom. Only the machine ever shakes, never the room, and with less shaking and more rotation than in the first versions, because a screen that shakes is a gimmick whereas a machine that wobbles because its load is off-centre is simply physics.
 
-<img src="../media/design/drum-water.gif" width="330" alt="A close-up of the High Gloss porthole during a wash: pixel letters float and tumble in a layer of water at the bottom of the drum, then the drum spins and lifts them.">
+<table>
+<tr>
+<td width="33%"><img src="../media/design/drum-water.gif" alt="The High Gloss porthole: pixel letters float in a layer of water at the bottom of the drum, then a burst of spin lifts them up the wall."></td>
+<td width="33%"><img src="../media/design/drum-sketch.gif" alt="The pink Sketch porthole: the letters tumble and roll over each other as the drum turns one way and then the other."></td>
+<td width="33%"><img src="../media/design/drum-daydream.gif" alt="The green Daydream porthole: the water tilts with the rotation and carries the letters round before they fall back."></td>
+</tr>
+<tr>
+<td><sub>High Gloss: floating, then a burst of spin.</sub></td>
+<td><sub>Sketch: turning one way, then the other.</sub></td>
+<td><sub>Daydream: the water tilting with the drum.</sub></td>
+</tr>
+</table>
+
+<sub>Three machines filmed on the live site. Each wash draws its own programme of turns, rocking, pauses and short spins, so no two drums move alike.</sub>
+
 
 The water is a few lines of physics applied to every letter on every step, and it is what makes the letters float and fall back instead of piling up against the wall. Here is the part that decides how a letter behaves under the surface (identifiers translated from French; the logic is as it runs):
 
