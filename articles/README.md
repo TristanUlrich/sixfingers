@@ -34,7 +34,7 @@ If you only have time for two, read **[Design history](design-history.md)** for 
 | Article | The problem it answers |
 |---|---|
 | **[Securing a community catalogue](catalogue.md)** | How the open catalogue stays safe to let strangers extend: no executable field, the rule set chosen rather than guessed, the SSRF and injection refusals, and every returned image redrawn through a canvas. The checker is public, in this repository. |
-| **[A homoglyph-aware word filter](../tools/WORD-GUARD.md)** | A homoglyph-aware defence that keeps the site from printing a slur, held to a written table of 297 cases, and careful never to refuse a real name. The code sits next to it in `tools/`. |
+| **[A homoglyph-aware word filter](../tools/WORD-GUARD.md)** | A homoglyph-aware defence that keeps the site from printing a slur, held to 405 checks on every change, and careful never to refuse a real name. The code sits next to it in `tools/`. |
 
 The pictures and animations used across the project are in [`media/`](../media/).
 

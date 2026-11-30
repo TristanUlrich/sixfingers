@@ -52,7 +52,7 @@ Twelve write-ups, each about one real problem, with the measurements and the rea
 | Article | The problem it answers |
 |---|---|
 | **[Securing a community catalogue](articles/catalogue.md)** | Letting strangers add machines the site will then call, without opening a security hole. |
-| **[A homoglyph-aware word filter](tools/WORD-GUARD.md)** | Keeping slurs out of anything the site prints, even disguised with look-alike letters, without ever refusing a real person's name. Held to a table of 297 cases. |
+| **[A homoglyph-aware word filter](tools/WORD-GUARD.md)** | Keeping slurs out of anything the site prints, even disguised with look-alike letters, without ever refusing a real person's name. Held to 405 checks on every change, mostly real names that must pass. |
 
 **On this page** · [What it is](#what-it-is) · [Why it exists](#why-it-exists) · [How a wash goes](#how-a-wash-goes) · [One prompt, seven machines](#one-prompt-seven-machines) · [In numbers](#in-numbers) · [How it is built](#how-it-is-built) · [The wait](#how-the-wait-is-estimated) · [Reliability](#a-wash-does-not-get-lost) · [Phones](#phones-tablets-and-safari) · [Security](#security-and-privacy) · [Running it](#running-it) · [This repository](#what-this-repository-is)
 
@@ -175,7 +175,7 @@ All measured, with the date when it matters.
 | Ideas that type themselves on the empty prompt line | about 3,000 |
 | Recorded washes behind the wait model | refit from the last 40, validated on 62 |
 | Pictures judged blind to choose the settings and the prompt strategy | 84, then 591 |
-| Test cases the safety rules are held to | 297 for the word guard, 35 for the catalogue |
+| Checks the safety rules are held to on every change | 405 for the word filter, 35 for the catalogue |
 
 ## How it is built
 
