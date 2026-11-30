@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SIXFINGERS — the word guard, python side.
+SIXFINGERS: the word guard, python side.
 Copyright (c) 2026 Tristan Ulrich. All rights reserved.
 
 This is the SECOND reader of `tools/words.json`. The first is `js/words.js` in the
@@ -205,7 +205,7 @@ MAX_TEXT = 4096          # past this only the beginning is looked at: see check(
 def check(name, data=None):
     """None when there is nothing to refuse, which is almost always.
 
-    Otherwise {'pass': ..., 'kind': ...} — which pass caught it and what family of
+    Otherwise {'pass': ..., 'kind': ...}: which pass caught it and what family of
     thing it was, never which word. The word is not repeated back: printing it in
     the project's own voice is the thing being avoided.
     """

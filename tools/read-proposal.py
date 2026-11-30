@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SIXFINGERS — read a proposal written in the issue form, and answer it.
+SIXFINGERS: read a proposal written in the issue form, and answer it.
 Copyright (c) 2026 Tristan Ulrich. All rights reserved.
 
     python3 tools/read-proposal.py --body-file body.md --title "source: x" \
@@ -166,7 +166,7 @@ def from_fields(got):
 
     NOTHING IS INVENTED HERE. Every value comes from a box the person filled in.
     An empty box means the field is left out, never guessed, and the measurement
-    is only carried when BOTH the number and the day it was taken are given —
+    is only carried when BOTH the number and the day it was taken are given:
     a duration with no date is exactly the kind of number this project refuses to
     print.
 

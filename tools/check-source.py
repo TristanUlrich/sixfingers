@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SIXFINGERS — check a community source before it goes anywhere near the site.
+SIXFINGERS: check a community source before it goes anywhere near the site.
 Copyright (c) 2026 Tristan Ulrich. All rights reserved.
 
     python3 tools/check-source.py sources/my-source.json
@@ -9,7 +9,7 @@ Copyright (c) 2026 Tristan Ulrich. All rights reserved.
 Applies the same refusals as js/sources.js in the site. No dependencies: it runs
 on the python3 that comes with macOS and with every Linux.
 
-TWO SHAPES OF RECORD, AND THE FIELD `kind` DECIDES WHICH — never a guess from the
+TWO SHAPES OF RECORD, AND THE FIELD `kind` DECIDES WHICH, never a guess from the
 fields that happen to be present, which would let the writer of a record choose
 which rule set judges it:
 
@@ -363,7 +363,7 @@ def validate(raw, taken=()):
     else:
         path = str(r.get('path', '')).strip()
         if not re.match(r'^[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)*$', path):
-            bad('the path to the picture looks like images.0 — letters, digits '
+            bad('the path to the picture looks like images.0: letters, digits '
                 'and dots')
         elif len(path.split('.')) > LIMITS['pathDepth']:
             bad('the path to the picture is too deep')

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SIXFINGERS — do the two word guards still judge the same way?
+SIXFINGERS: do the two word guards still judge the same way?
 Copyright (c) 2026 Tristan Ulrich. All rights reserved.
 
     python3 tools/check-words.py
@@ -17,7 +17,7 @@ the python side to it, `tools/words-selftest.html` in the site holds the browser
 side to the same table.
 
 The table is not a list of insults. It is mostly a list of REAL NAMES that must
-pass — Scunthorpe, Niger, Nigeria, Nègre, Kiké, Fagg — because a guard that
+pass (Scunthorpe, Niger, Nigeria, Nègre, Kiké, Fagg), because a guard that
 refuses somebody's actual name does far more harm than one that lets a word
 through on a machine where nobody else will read it.
 

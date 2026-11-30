@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SIXFINGERS — does the proposal robot still answer the way the table says?
+SIXFINGERS: does the proposal robot still answer the way the table says?
 Copyright (c) 2026 Tristan Ulrich. All rights reserved.
 
     python3 tools/check-proposals.py

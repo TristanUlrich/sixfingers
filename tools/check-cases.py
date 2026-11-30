@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SIXFINGERS — do the two validators still agree?
+SIXFINGERS: do the two validators still agree?
 Copyright (c) 2026 Tristan Ulrich. All rights reserved.
 
     python3 tools/check-cases.py
@@ -15,7 +15,7 @@ on the AI Horde, GitHub did not, and so the only real entry in the shelf was bei
 refused by the machine that is supposed to welcome it. Nothing was red until
 somebody looked.
 
-So neither of them is the reference any more. `tools/cases.json` is — one written
+So neither of them is the reference any more. `tools/cases.json` is: one written
 table of records and whether each must be let in. This script proves the python
 side answers it correctly. `tools/agree-selftest.html`, inside the site, proves
 the browser side answers the same table the same way. Change a rule and this file
