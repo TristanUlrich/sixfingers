@@ -1,32 +1,60 @@
 # Choosing image models by measured latency, and per-image style recipes
 
-[SIXFINGERS](https://sixfingers.art) promises seven washing machines that each do something different. Under the hood, that promise was harder to keep than it looks, because the models a free, anonymous site can actually get served are nearly all relatives of the same one. This is how the seven were chosen, with a stopwatch rather than a spec sheet, and how they were made to feel distinct anyway, by giving each one a deck of style cards that is shuffled for every wash.
+*How the seven machines of SIXFINGERS were chosen with a stopwatch rather than a spec sheet, and how a family of near-identical models was made to look distinct with a shuffled deck of style cards.*
+
+[SIXFINGERS](https://sixfingers.art) promises seven washing machines that each do something different. That promise was harder to keep than it looks, because the models a free, anonymous site can actually get served are nearly all relatives of the same one. This article covers both halves of the answer: how the seven models were chosen by measuring what actually comes back, and how each machine was given a library of style "cards" that is shuffled for every wash, so that seven cousins produce seven recognisable looks and no two washes come out alike.
 
 You can see the result before reading how it works: the [same prompt washed on all seven machines](../README.md#one-prompt-seven-machines), six pictures each, unretouched.
 
-## The problem: four cousins and two twins
+**Contents**
 
-The site runs on the [AI Horde](https://aihorde.net), a network of volunteers who run image models for strangers. In principle the Horde offers well over a hundred models. In practice, an anonymous request (no account, no key, no credits) is served after everyone who holds priority, and only the models that volunteers actually keep loaded come back in a reasonable time.
+1. [Four cousins and two twins](#1-four-cousins-and-two-twins)
+2. [Choosing by stopwatch](#2-choosing-by-stopwatch)
+3. [From one recipe per machine to one recipe per picture](#3-from-one-recipe-per-machine-to-one-recipe-per-picture)
+4. [The deck, in code](#4-the-deck-in-code)
+5. [What the recipes produce](#5-what-the-recipes-produce)
+6. [When nobody is running a machine's model](#6-when-nobody-is-running-a-machines-model)
+7. [The honest limit](#7-the-honest-limit)
 
-When I lined up the seven models that passed that test against the Horde's own reference sheet, the picture was uncomfortable. Four of them were realistic blends from the same Stable Diffusion 1.5 family. Two were anime models that were close to twins. Only one was the plain base model. Seven machines, and on a plain prompt, several of them returned pictures you could not tell apart.
+---
 
-## Choosing by stopwatch, not by headcount
+## 1. Four cousins and two twins
 
-The obvious way to pick a model is by how many volunteers run it. The Horde publishes that number for every model, and it predicts almost nothing. A volunteer who has a hundred models loaded counts as one worker for each of them, but serves the most requested ones first. I saw that number mislead me three separate times before I stopped looking at it.
+The site runs on the [AI Horde](https://aihorde.net), a network of volunteers who run image models for strangers. In principle it offers well over a hundred models; on the 25th of August it listed 163, every one with at least one volunteer. In practice, an anonymous request (no account, no key, no credits) is served after everyone who holds priority, and only the models that volunteers actually keep loaded come back in a reasonable time. On the 13th of October, about fourteen computers were really available to everyone at once.
 
-So models are chosen the way you would choose anything that has to be fast: the same sentence, sent to several candidates at the same moment, and a stopwatch.
+When I lined up the seven models that passed that test against the Horde's own reference sheet, the picture was uncomfortable. Four of them were realistic blends from the same Stable Diffusion 1.5 family, two were anime models close to twins, and only one was the plain base model. Seven machines, and on a plain prompt several of them returned pictures you could not tell apart. The site had a variety problem that model choice alone could not solve.
 
-- **26 August**, for the third machine of the Windows version: Deliberate came back in 75.8 seconds. Another popular model took 526 seconds. Two more were abandoned at 600.
-- **12 October**, the evening the laundromat went live: the same prompt went to eight models at once, and two machines changed model that night because almost nobody was running their old one. The same evening, 191 preview pictures were washed across the seven machines to compare them side by side.
-- **13 October**, a wider bench. The models with a strong style of their own (pencil, pixel art, a famous animation studio's look, comic books, and others) were all abandoned after six minutes, on two prompts each. The large modern models at their real size of 1024 pixels (the Flux and SDXL generation) took more than ten minutes; the best of them answered in 379 seconds; one refused outright, asking for 53 credits in advance.
+## 2. Choosing by stopwatch
 
-The conclusion was not the one I wanted. The models that would give seven strongly different looks were exactly the ones an anonymous visitor could not get. The models that came back in about a minute were the cousins.
+The obvious way to pick a model is by how many volunteers run it, since the Horde publishes that number for every model. It predicts almost nothing. A volunteer with a hundred models loaded counts once for each of them but serves the most requested ones first, so a model can show six volunteers and still never come back. I saw that number mislead three separate times before I stopped looking at it, and it became a rule in the project: models are chosen the way you would choose anything that has to be fast, by sending the same sentence to several candidates at the same moment and timing them.
 
-## The answer: a recipe per machine, then a recipe per picture
+<img src="../media/model-latency.png" width="900" alt="A chart of measured waits for one anonymous picture by model. The three models kept, Anything v5, Deliberate and AbsoluteReality, came back in 18 to 150 seconds. In a race on 26 August, Deliberate took 76 seconds and Rev Animated 8 minutes 46, while two other popular models gave nothing after 10 minutes. Ten models with a strong style gave nothing after 6 minutes. Large modern models at 1024 pixels took 5 to more than 10 minutes, and one refused outright.">
 
-If the models could not supply the difference, the prompt could. Each machine got a recipe: a few words of style added to the visitor's sentence, and a few things the picture should avoid, sent after the `###` separator that the Horde reads as a negative prompt. The first version was one recipe per machine: the sketch machine added pencil and crosshatching, the cinematic one added a film still and dramatic light.
+<sub>From the project's measurement log. Every bar is a real anonymous request; the waits move from hour to hour, so they are a snapshot, not constants.</sub>
 
-It worked, and on 13 October I looked at the test sheets and did not want to choose. The sketch machine's pencil pictures were good and its ink pictures were good, and I wanted both in the same wash. So the recipe stopped being a single line and became a small library, sorted along a few axes: the technique, the light, the colour. For every wash, each axis is shuffled like a deck of cards, and the six pictures draw from the top in order. Two pictures in the same wash never get the same combination, and two washes of the same sentence never come out alike.
+The chart holds three separate lessons. The race of the 26th of August, run to choose a third machine for the Windows version of the site, is why Deliberate is in the room: 76 seconds against almost nine minutes for another popular model and nothing at all from two more. The bench of the 13th of October is the one I would rather not have seen, because the models that would have given seven strongly different looks out of the box, those with a pronounced style of their own (pencil, pixel art, comic books, a famous animation studio's look), were exactly the ones an anonymous visitor could not get: ten of them produced nothing in six minutes. And the large modern models at their real size of 1024 pixels, the Flux and SDXL generation that everyone talks about, took five to more than ten minutes, with one refusing outright and asking for 53 credits in advance.
+
+The models that came back in about a minute were the cousins. On the evening the laundromat went live, two machines changed model because almost nobody was running their old one, and 191 preview pictures were washed across the seven machines to compare them side by side. The comparison confirmed the problem of the previous section: chosen for speed, the machines looked alike.
+
+## 3. From one recipe per machine to one recipe per picture
+
+If the models could not supply the difference, the prompt could. Each machine got a recipe: a few words of style added to the visitor's sentence, and a few things the picture should avoid, sent after the `###` separator that the Horde reads as a negative prompt. The first version gave each machine a single line, pencil and crosshatching for the sketch machine, a film still and dramatic lighting for the cinematic one.
+
+It worked, and on the 13th of October I looked at the test sheets and did not want to choose. The sketch machine's pencil pictures were good and its ink pictures were good, and I wanted both in the same wash. So a recipe stopped being one line and became a small library sorted along a few axes, typically the technique, the light and the colour. For every wash, each axis is shuffled like a deck of cards and the six pictures draw from the top in order, so two pictures in the same wash never get the same combination and two washes of the same sentence never come out alike. At the same time the machines were renamed after what their recipes do, and the new names were engraved on their plates in the photograph of the room (the story is in [Design history](design-history.md)).
+
+| Machine | Model | What the deck draws from | Always avoided |
+|---|---|---|---|
+| Brushwork | Deliberate | a technique (oil impasto, watercolour, gouache, impressionist, Dutch golden age, acrylic), a brushwork, a palette | photo, 3D render, text, watermark |
+| Daydream | Anything Diffusion | an anime style (illustration, cel shading, manga panel, painted background, chibi, 1990s still), a colour or composition | photo, 3D, text, watermark |
+| Sketch | Anything v5 | a medium (graphite, ink, charcoal, ink wash, lineart with screentone, ink and watercolour), a line quality, a tone | photo, photorealism, 3D render, blur; colour on five cards out of six |
+| Standard | Stable Diffusion 1.5 | nothing: the sentence goes in as typed | (only the shared list below) |
+| High Gloss | Dreamshaper | a style (digital painting, concept art, glossy 3D render, fantasy illustration, studio shot, storybook), a light | text, watermark, blur |
+| Cinematic | AbsoluteReality | a shot (film still, poster, wide shot, close-up, anamorphic frame, over the shoulder), a light, a colour grade | flat lighting, cartoon, illustration, text, watermark |
+| Photographic | ICBINP | nothing: the sentence goes in as typed | (only the shared list below) |
+
+A short list is added to every machine, including the two that take the sentence as typed: blur, low resolution, compression artefacts, scribbles, smudges, watermarks and stray text. Nothing in it is about hands or fingers. The extra fingers are what the site is named after; the list is only there to avoid mush.
+
+## 4. The deck, in code
 
 Here is the painting machine's library, as it is in the site:
 
@@ -44,7 +72,7 @@ deliberate: {                     // the Brushwork machine
 },
 ```
 
-And the shuffle itself, which is short (identifiers translated from French; the logic is as it runs):
+And the shuffle that turns it into six prompts (identifiers translated from French; the logic is as it runs):
 
 ```js
 // A small, reproducible random draw seeded by the wash, so the same wash
@@ -79,26 +107,63 @@ export function sixPrompts(machine, sentence, seed, n = 6) {
 }
 ```
 
-Three details in there carry more weight than their size suggests:
+Running the site's real function on the same sentence with two different seeds shows what a visitor gets from two washes of "an astronaut riding a horse" on Brushwork:
 
-- **The draw is seeded, not random.** The seed belongs to the wash and is saved with it, so a wash that is interrupted (a phone dropping the page while the visitor switches apps) resumes with exactly the same six recipes. A recipe that changed halfway through a wash would be a quiet bug nobody could reproduce.
-- **A card can carry its own exclusions.** On the sketch machine, the pencil and ink cards each add "color" to the things to avoid, and one card out of six does not: that picture keeps a little watercolour. Six black and white faces in a row looked grim, and this keeps the effect without making it a series.
-- **Two machines have no recipe on purpose.** Standard and Photographic send the visitor's sentence as typed. Standard is Stable Diffusion 1.5, the model everything else descends from, and its job in the room is to show the raw model with all its strangeness.
+| Picture | Wash with seed 1234 | Wash with seed 98765 |
+|---|---|---|
+| 1 | watercolor painting on paper, careful glazing, limited palette | gouache painting, flat shapes, loose and expressive, vivid complementary colors |
+| 2 | dutch golden age oil painting, loose and expressive, chiaroscuro | dutch golden age oil painting, careful glazing, cool palette |
+| 3 | acrylic painting, bold brushwork, visible brush strokes, vivid complementary colors | impressionist painting, canvas texture, limited palette |
+| 4 | impressionist painting, canvas texture, warm palette | oil painting, thick impasto, soft wet edges, chiaroscuro |
+| 5 | gouache painting, flat shapes, palette knife, pastel colors | acrylic painting, bold brushwork, palette knife, pastel colors |
+| 6 | oil painting, thick impasto, soft wet edges, cool palette | watercolor painting on paper, visible brush strokes, warm palette |
 
-The `NEVER` list, added later to every machine including the two bare ones, is short and specific: blur, low resolution, compression artefacts, scribbles, watermarks, text. Nothing in it is against hands. Extra fingers are what the site is named after.
+Three details in that code carry more weight than their size suggests. The draw is seeded rather than random: the seed belongs to the wash and is saved with it, so a wash interrupted when a phone drops the page resumes with exactly the same six recipes, and a recipe that changed halfway through a wash would be a quiet bug nobody could reproduce. A card can carry its own exclusions: on the sketch machine, the pencil and ink cards each add "color" to the things to avoid and one card out of six does not, so that picture keeps a little watercolour, because six black and white faces in a row looked grim. And two machines have no recipe on purpose. Standard is Stable Diffusion 1.5, the model everything else descends from, and its job in the room is to show the raw model with all its strangeness.
 
-## Names that say what the machine does
+## 5. What the recipes produce
 
-The machines first had playful names: Cold Snap, Inkwell, Merge of Merges. Once the recipes were in place, the names no longer told a visitor anything, so on 13 October three plates were re-engraved in the photograph of the room to say what each machine does: BRUSHWORK, SKETCH, CINEMATIC. Because the plates are part of the photograph, that meant retouching and relighting the image at three times of day, and changing the file names so that browsers would not keep showing the old plate from their cache for a week.
+These are real washes of "an astronaut riding a horse", taken on the live site on the 28th of November, six pictures per wash and nothing picked over.
 
-## When a machine has nobody behind it
+<img src="../media/machines/brushwork.jpg" width="900" alt="Six paintings of an astronaut riding a horse from Brushwork: a loose watercolour, a flat gouache poster, a bright impasto, a naive oil, a classical equestrian portrait, and a gilt-framed oil under a swirling night sky.">
 
-One last case follows from building on volunteers: some evenings, nobody at all is running a machine's model. A machine is never shown as out of order for that. It borrows the closest model (the two realistic machines lean on each other, as do the two anime ones), keeps its own recipe, and says so on its card, for example: "tonight on Dreamshaper: no volunteer runs Deliberate". The visitor still gets a wash that looks like the machine they chose, and the card does not pretend.
+<sub>Brushwork (Deliberate): six techniques from one deck, from watercolour to a gilt-framed oil.</sub>
 
-## What I would do with a budget
+<img src="../media/machines/sketch.jpg" width="900" alt="Six drawings of an astronaut riding a horse from Sketch: bold black ink, ink wash on tan paper, a soft pencil study, a comic-book panel with screentone, a faint graphite sketch, and a detailed pencil rendering.">
 
-There is an honest limit to all of this. Recipes make seven machines out of a family of cousins; they do not make a cousin into a different model. The way past it is known: a key for the site with Horde credits, kept on the server, would put washes ahead of the anonymous queue and open the large modern models that currently take ten minutes or refuse. That needs an account and a running cost, which the site has deliberately avoided so far. Until then, the stopwatch decides what is in the room, and the deck of cards decides what each picture looks like.
+<sub>Sketch (Anything v5): ink, wash, pencil and a comic panel, from the same sentence.</sub>
+
+<img src="../media/machines/cinematic.jpg" width="900" alt="Six film stills of an astronaut riding a horse from Cinematic: a rearing horse under a starship hull, a close-up of a white horse at golden hour, a gallop under storm clouds, a low-angle portrait, a rider kicking up dust, and a black and white frame above the clouds.">
+
+<sub>Cinematic (AbsoluteReality): a shot, a light and a grade per picture.</sub>
+
+<img src="../media/machines/standard.jpg" width="900" alt="Six raw Stable Diffusion 1.5 pictures of an astronaut riding a horse: a man and a child in a field beside a white horse, an astronaut floating over the Earth with no horse, a rider in a red suit, a painted rider on a black horse, a close-up of a chestnut horse, and a rider in a red-dirt arena.">
+
+<sub>Standard (Stable Diffusion 1.5), no recipe: the raw model, a stranger in a field and a horse that vanishes included.</sub>
+
+Brushwork and Cinematic share a model family with two other machines, and the recipes are what make them unmistakable. Standard is the control: the same sentence with nothing added, which is why it is the machine that looks most like the early era the site is about.
+
+## 6. When nobody is running a machine's model
+
+Building on volunteers means that some evenings nobody at all is running a given model. A machine is never shown as out of order for that. It borrows the closest model, keeps its own recipe, and says so on its card, for example: "tonight on Dreamshaper: no volunteer runs Deliberate". The pairs were chosen so that the recipe still makes sense on the borrowed model:
+
+| Machine | Its model | If nobody runs it, it borrows |
+|---|---|---|
+| Brushwork | Deliberate | Dreamshaper (High Gloss) |
+| High Gloss | Dreamshaper | Deliberate (Brushwork) |
+| Standard | Stable Diffusion 1.5 | Deliberate |
+| Daydream | Anything Diffusion | Anything v5 (Sketch) |
+| Sketch | Anything v5 | Anything Diffusion (Daydream) |
+| Cinematic | AbsoluteReality | ICBINP (Photographic) |
+| Photographic | ICBINP | AbsoluteReality (Cinematic) |
+
+The wait shown on the card is then computed for the borrowed model, since that is the queue the wash will actually join. The visitor still gets a wash that looks like the machine they chose, and the card does not pretend otherwise.
+
+## 7. The honest limit
+
+Recipes make seven machines out of a family of cousins; they do not turn a cousin into a different model. The way past that limit is known: a key for the site with Horde credits, kept on the server, would put washes ahead of the anonymous queue and open the large modern models that currently take ten minutes or refuse. That needs an account and a running cost, which the site has deliberately avoided so far. Until then, the stopwatch decides what is in the room, and the deck of cards decides what each picture looks like.
+
+The method generalises beyond this site. When the input you can afford is limited, measure what is actually available rather than what is advertised, accept the constraint, and move the differentiation to the layer you control, here a few words of prompt, organised so that variety is a property of the system rather than an accident.
 
 ---
 
-*More articles: [Image quality: blind tests and a switched-off AI layer](judged-blind.md) · [Estimating wait time over a volunteer GPU queue](wait-time.md) · [Design history: from a Windows XP desktop to a laundromat](design-history.md) · [all articles](README.md)*
+*Related: [Image quality: blind tests and a switched-off AI layer](judged-blind.md) · [Estimating wait time over a volunteer GPU queue](wait-time.md) · [Design history](design-history.md) · [all articles](README.md)*
