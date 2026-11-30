@@ -207,7 +207,7 @@ wait   = line + ritual
 
 Once it is running, the countdown keeps three rules:
 
-- **It only goes down.** If a volunteer picks you up early, the ritual takes the time that was left, so the clock does not jump. If the line is slower than announced, the ritual shrinks to absorb it.
+- **It drops, it does not climb.** If a volunteer picks you up early, the countdown can drop in one go to the ritual's usual length; it never goes back up. If the line is slower than announced, the ritual shrinks to absorb it.
 - **When that is not enough, it says so.** "Small delay: +30s", then "+60s", never more than twice, then it holds instead of inventing a time.
 - **A big correction comes in steps.** On a machine with only two or three volunteers, anonymous requests wait behind people who hold Horde priority, and a wash announced at 1:28 once waited nine minutes. So from twelve seconds into the line, the clock compares itself with the Horde's own estimate. If the Horde expects much longer, the clock climbs by a minute at most, once every twenty seconds, and the card says "busy line: few volunteers on this machine". Never a jump.
 
