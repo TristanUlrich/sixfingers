@@ -27,9 +27,9 @@ Twelve write-ups, each about one real problem, with the measurements and the rea
 | Article | The problem it answers |
 |---|---|
 | **[Design history: from a Windows XP desktop to a laundromat](articles/design-history.md)** | How the laundromat's interface was designed around the psychology of waiting (the room, the machine panel, the coins, the motion) and what it took to run it smoothly on a phone, then what the Windows XP desktop before it taught. |
-| **[Removed features and why](articles/what-i-took-out.md)** | The rarity ranks, the loyalty card, the "500 people ahead of you" and the rest: features built, then removed on purpose, and the four questions behind each cut. |
-| **[Product rules](articles/product-principles.md)** | The rules the product is run by: no invented number, no dark pattern, every picture labelled as AI, private by default. |
-| **[Operating a live product alone](articles/running-it.md)** | Operating a live product without a team: what the site reports about itself, the alarms on the dashboard, and the decisions they changed. |
+| **[Removed features and why](articles/what-i-took-out.md)** | A dated ledger of eleven features built and then removed on purpose, archived screens beside today's, and the four questions every new feature now has to answer. |
+| **[Product rules](articles/product-principles.md)** | The rules the product is run by, each dated and shown where it is enforced: no invented number, no dark pattern, every picture labelled as AI (a real download read back byte by byte), private by default. |
+| **[Operating a live product alone](articles/running-it.md)** | Operating a live product without a team: the private dashboard (its real code on sample data), alerts that state their own rule, its security, and the decisions the numbers changed. |
 
 **Applied AI**
 
@@ -37,7 +37,7 @@ Twelve write-ups, each about one real problem, with the measurements and the rea
 |---|---|
 | **[Image quality: blind tests and a switched-off AI layer](articles/judged-blind.md)** | An extra AI layer that rewrote prompts was built, tested blind on 591 pictures, and switched off. What actually improved the pictures was two numbers. |
 | **[Choosing image models by measured latency](articles/seven-machines.md)** | The models a free site can get are nearly all cousins. Choosing them with a stopwatch, and making them distinct with a shuffled deck of style cards. |
-| **[Estimating wait time over a volunteer GPU queue](articles/wait-time.md)** | How do you announce a wait on a queue of volunteers nobody controls, without ever lying? A model refit from real washes, and a countdown that is not allowed to go up. |
+| **[Estimating wait time over a volunteer GPU queue](articles/wait-time.md)** | How do you announce a wait on a queue of volunteers nobody controls, without ever lying? A model refit from real washes, and a countdown that never climbs without saying so. |
 
 **Engineering**
 
@@ -45,13 +45,13 @@ Twelve write-ups, each about one real problem, with the measurements and the rea
 |---|---|
 | **[Rendering the laundromat on phones](articles/grey-squares.md)** | On real phones the room turned into grey squares. Two weeks of correct optimisations that changed nothing, a GPU memory ceiling nobody could profile, and the rebuild as a single WebGL texture that ended it. |
 | **[Visual system: a photographic scene under a whole-pixel interface](articles/two-worlds.md)** | A real photograph, and an interface drawn entirely in whole pixels on top of it, down to a font written as rows of `#` and `.`. The one rule that keeps the whole thing from looking like a template. |
-| **[Silent failures](articles/silent-failures.md)** | The bugs that cost the most never turned anything red: a deploy that changed nothing, a robot that could no longer read, two checkers that disagreed. The checks that replaced trust. |
+| **[Silent failures](articles/silent-failures.md)** | The bugs that cost the most never turned anything red, starting with a robot found still committing its own timestamp while the article was written (765 of 844 commits), closed with one line. The checks that replaced trust. |
 
 **Safety**
 
 | Article | The problem it answers |
 |---|---|
-| **[Securing a community catalogue](articles/catalogue.md)** | Letting strangers add machines the site will then call, without opening a security hole. |
+| **[Securing a community catalogue](articles/catalogue.md)** | Letting strangers add machines the site will then call, without opening a security hole: eight threats, thirteen hostile records judged live by the real checker. |
 | **[A homoglyph-aware word filter](tools/WORD-GUARD.md)** | Keeping slurs out of anything the site prints, even disguised with look-alike letters, without ever refusing a real person's name. Held to 405 checks on every change, mostly real names that must pass. |
 
 **On this page** · [What it is](#what-it-is) · [Why it exists](#why-it-exists) · [How a wash goes](#how-a-wash-goes) · [One prompt, seven machines](#one-prompt-seven-machines) · [In numbers](#in-numbers) · [How it is built](#how-it-is-built) · [The wait](#how-the-wait-is-estimated) · [Reliability](#a-wash-does-not-get-lost) · [Phones](#phones-tablets-and-safari) · [Security](#security-and-privacy) · [Running it](#running-it) · [This repository](#what-this-repository-is)
@@ -84,7 +84,7 @@ The first version, from August to October 2026, was a fake Windows XP desktop, a
 
 <img src="media/wash.gif" width="820" alt="A real wash: a coin goes in, the door swings open, and the letters of the prompt 'an astronaut riding a horse' fly in and tumble in the drum while the countdown starts.">
 
-**Wait in line.** The red display on the machine becomes a countdown, like a real one, and it only ever goes down. The drum runs a programme picked at random for each wash: turns one way then the other, rocking, short shakes, pauses, and quick bursts of spin that pin the letters to the wall before letting them drop. You don't have to stand there: up to three machines can wash at once, and one that finishes while you're elsewhere lights up and beeps.
+**Wait in line.** The red display on the machine becomes a countdown, like a real one, and it never climbs without saying why on the card. The drum runs a programme picked at random for each wash: turns one way then the other, rocking, short shakes, pauses, and quick bursts of spin that pin the letters to the wall before letting them drop. You don't have to stand there: up to three machines can wash at once, and one that finishes while you're elsewhere lights up and beeps.
 
 <img src="media/washing.jpg" width="900" alt="The machine mid-wash: pixel letters tumbling in water behind the glass, the card with six squares in coarse pixels and the countdown">
 
@@ -249,7 +249,7 @@ Measured with Lighthouse on a simulated mid-range phone:
 ## Security and privacy
 
 - **What the page may talk to** is fixed by its Content Security Policy: the site, the AI Horde, the account service and the storage the Horde returns pictures from. Nothing else, so an injected script would have nowhere to send anything. The page also refuses to build HTML from strings (`require-trusted-types-for 'script'`).
-- **The database cannot be read from the site.** Anonymous measurements and error reports go in through functions that check and bound every field, cap how many arrive per hour, and delete anything older than three years. All of it can be switched off in the profile.
+- **The database cannot be read from the site.** Anonymous measurements and error reports go in through functions that check and bound every field, cap how many arrive per hour, and delete anything older than three years. All of it can be switched off in the settings.
 - **The catalogue is data, never code**, so a stranger's machine cannot run anything. → [Securing a community catalogue](articles/catalogue.md)
 - **Nothing offensive in the site's own words**, even with disguised letters. → [A homoglyph-aware word filter](tools/WORD-GUARD.md)
 - `/.well-known/security.txt` says where to report a vulnerability.
@@ -329,7 +329,7 @@ To the people who trained and shared the seven models. Stable Diffusion 1.5 was 
 
 ## Support and contact
 
-The site will stay free. If you'd like to help keep the machines running, you can leave a tip on [Ko-fi](https://ko-fi.com/tristanulrich); if tips ever add up, they will pay for a computer that works for the Horde.
+The site will stay free. If you'd like to help keep the machines running, you can leave a tip on [Ko-fi](https://ko-fi.com/tristanulrich); tips pay for the domain, the hosting if more people come, and later a Horde key for the site itself, so that everyone waits less.
 
 To reach me, [LinkedIn](https://linkedin.com/in/tristan-ulrich), or open an [issue](../../issues) about the site.
 
